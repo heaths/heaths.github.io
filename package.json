@@ -6,7 +6,7 @@
     "markdownlint-cli2": "^0.24.2",
     "prettier": "^3.10.1",
     "prettier-plugin-go-template": "^0.0.15",
-    "prettier-plugin-toml": "^2.0.6",
+    "prettier-plugin-toml": "^4.1.0",
     "sequoia-cli": "^0.5.8"
   },
   "scripts": {
