@@ -3,7 +3,6 @@ title: We all make mistakes
 date: "2026-04-18T00:24:41-07:00"
 summary: >
   We all make mistakes - at any level - but how we deal with them is how we grow.
-category: general
 tags:
   - about
   - azure

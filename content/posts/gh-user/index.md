@@ -2,12 +2,11 @@
 title: gh user
 date: "2021-04-21T18:57:43-07:00"
 summary: How to define a GitHub CLI alias to query users who can be assigned issues within the current repository.
-category: tips
 tags:
   - github
   - git
   - productivity
-  - tips
+  - tip
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2azh4x2w"
 aliases:
   - /tips/2021/04/22/gh-user.html

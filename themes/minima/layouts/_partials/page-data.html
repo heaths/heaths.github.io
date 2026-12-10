@@ -1,0 +1,18 @@
+{{- /* Page metadata shared by the JSON indexes and Markdown output. */ -}}
+{{- $tags := slice -}}
+{{- range sort (.GetTerms "tags") "Title" -}}
+  {{- $tags = $tags | append .Title -}}
+{{- end -}}
+{{- $data := dict
+  "title" .Title
+  "url" .Permalink
+  "summary" (.Summary | plainify | htmlUnescape | strings.TrimSpace)
+  "tags" $tags
+-}}
+{{- if not .Date.IsZero -}}
+  {{- $data = merge $data (dict "date" (.Date.Format "2006-01-02T15:04:05Z07:00")) -}}
+{{- end -}}
+{{- with .OutputFormats.Get "markdown" -}}
+  {{- $data = merge $data (dict "markdown" .Permalink) -}}
+{{- end -}}
+{{- return $data -}}

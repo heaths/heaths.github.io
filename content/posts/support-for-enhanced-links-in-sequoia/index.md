@@ -3,7 +3,6 @@ title: Support for enhanced links in Sequoia
 date: "2026-05-24T00:08:57-07:00"
 summary: >
   Support for enhanced links is coming to Sequoia.
-category: atproto
 tags:
   - atproto
   - sequoia

@@ -32,11 +32,13 @@
     "lightbox",
     "mentees",
     "mercurial",
+    "minisearch",
     "pipefail",
     "plainify",
     "powerline",
     "pythonistas",
     "relref",
+    "remarshal",
     "reqwest",
     "rougify",
     "rouvy",
@@ -73,6 +75,10 @@
     {
       "filename": "bin/check-site.test.mjs",
       "words": ["onclosetag", "onopentag", "ontext", "zgotmpl"]
+    },
+    {
+      "filename": "hugo.yaml",
+      "words": ["searchindex", "tagindex"]
     },
     {
       "filename": "content/archive/custom-string-formatting-in-net.md",

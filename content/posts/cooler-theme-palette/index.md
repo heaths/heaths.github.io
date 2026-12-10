@@ -4,7 +4,6 @@ date: "2026-05-03T00:02:30-07:00"
 image: /posts/cooler-theme-palette/blue-hour-cover.jpg
 summary: >
   I updated the blob light and dark themes to use a cooler color palette.
-category: general
 tags:
   - blog
   - css

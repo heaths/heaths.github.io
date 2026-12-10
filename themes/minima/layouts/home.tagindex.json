@@ -1,0 +1,28 @@
+{{- /* Tags and the pages that have them, for WebMCP tools. */ -}}
+{{- $tags := slice -}}
+{{- range site.Taxonomies.tags.Alphabetical -}}
+  {{- $urls := slice -}}
+  {{- range .Pages.ByDate.Reverse -}}
+    {{- $urls = $urls | append .Permalink -}}
+  {{- end -}}
+  {{- $tags = $tags | append (dict
+    "name" .Page.Title
+    "url" .Page.Permalink
+    "count" .Count
+    "pages" $urls
+  ) -}}
+{{- end -}}
+{{- $pages := slice -}}
+{{- range site.RegularPages.ByDate.Reverse -}}
+  {{- if .GetTerms "tags" -}}
+    {{- /* Each tag lists its pages, so pages don't repeat their tags. */ -}}
+    {{- $page := dict -}}
+    {{- range $key, $value := partial "page-data.html" . -}}
+      {{- if ne $key "tags" -}}
+        {{- $page = merge $page (dict $key $value) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $pages = $pages | append $page -}}
+  {{- end -}}
+{{- end -}}
+{{- dict "tags" $tags "pages" $pages | jsonify -}}

@@ -3,10 +3,9 @@ title: Cleaning up Rust made easier
 date: "2026-03-20T23:14:00-07:00"
 summary: >
   Changes in WSL appear to have made shrinking a VHDX containing a WSL distro easier. These are new, simpler instructions for cleaning up rust and shrinking a distro.
-category: rust
 tags:
   - rustlang
-  - tips
+  - tip
   - wsl
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mhkj26txqp2b"
 aliases:

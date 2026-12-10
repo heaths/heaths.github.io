@@ -3,12 +3,11 @@ title: Batch operations with Azure CLI in bash
 date: "2020-07-29T18:00:00-07:00"
 summary: >
   Combine Azure CLI, jq, and xargs in bash to batch-delete and purge Azure Key Vault secrets without manually processing JSON output.
-category: tips
 tags:
   - azure
   - azurecli
   - tip
-  - wsl2
+  - wsl
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2b5q6v27"
 aliases:
   - /tips/2020/07/30/azure-cli-in-bash.html

@@ -4,12 +4,12 @@ date: "2026-04-30T23:03:39-07:00"
 summary: >
   Providing version-specific context to an LLM using an MCP can greatly improve productivity and reduce cost.
 image: /posts/improving-the-azure-sdk-developer-experience-with-mcp/mcp-demo-01.jpg
-category: azure
 tags:
   - azure-sdk
   - mcp
   - rustlang
   - experiment
+  - azure
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mkruperrgt2t"
 aliases:
   - /azure/2026/05/01/improving-the-azure-sdk-developer-experience-with-mcp.html

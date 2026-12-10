@@ -3,7 +3,6 @@ title: Welcome to my blog
 date: "2019-11-10T08:23:56-08:00"
 summary: >
   Introducing a new home for technical tips and personal adventures, with a look back at the evolution of Visual Studio setup and my earlier blog.
-category: general
 tags:
   - about
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2bfbyd22"

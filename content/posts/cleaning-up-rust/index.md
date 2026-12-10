@@ -1,10 +1,9 @@
 ---
 title: "Cleaning up Rust"
 date: "2025-02-28T21:10:00-08:00"
-category: rust
 tags:
   - rustlang
-  - tips
+  - tip
   - wsl
 summary: >
   Tips for cleaning up after Rust, which can consume a lot of disk space.

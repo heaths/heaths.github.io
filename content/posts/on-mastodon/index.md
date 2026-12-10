@@ -3,7 +3,6 @@ title: On Mastodon
 date: "2022-11-07T19:52:24-08:00"
 summary: >
   Joining Mastodon on Fosstodon and reflecting on the move to a federated social network.
-category: general
 tags:
   - mastodon
   - social

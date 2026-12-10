@@ -4,13 +4,16 @@
     "cspell": "^10.5.1",
     "htmlparser2": "^12.0.0",
     "markdownlint-cli2": "^0.24.2",
+    "minisearch": "7.2.0",
     "prettier": "^3.10.1",
     "prettier-plugin-go-template": "^0.0.15",
     "prettier-plugin-toml": "^2.0.6",
     "sequoia-cli": "^0.5.8"
   },
   "scripts": {
-    "build": "hugo --minify --printPathWarnings --panicOnWarning --cleanDestinationDir",
+    "build": "npm run build:web && npm run build:index",
+    "build:web": "hugo --minify --printPathWarnings --panicOnWarning --cleanDestinationDir",
+    "build:index": "node bin/build-search-index.mjs",
     "dev": "hugo server --port 4000",
     "test": "npm run build && node --test bin/*.test.mjs",
     "cspell": "cspell lint",

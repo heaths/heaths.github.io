@@ -1,11 +1,10 @@
 ---
 title: Cross-compiling x64 on Aarch64
 date: "2025-05-10T18:39:18-07:00"
-category: rust
 tags:
   - gcc
   - rustlang
-  - tips
+  - tip
   - wsl
 summary: >
   How to support cross-compiling -sys crates for x64 (x86_64) on Ubuntu 24.04 aarch64 (arm64) in WSL2.

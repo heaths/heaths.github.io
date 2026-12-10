@@ -3,10 +3,9 @@ title: Get Azure Search Keys in ARM Templates
 date: "2020-05-07T21:00:00-07:00"
 summary: >
   Retrieve Azure Cognitive Search admin and query keys from ARM templates and expose them as deployment outputs for tests and scripts.
-category: azure
 tags:
   - azure
-  - azuresdk
+  - azure-sdk
   - arm
   - search
   - tip

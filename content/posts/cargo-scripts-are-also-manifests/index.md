@@ -3,12 +3,11 @@ title: Cargo scripts are also manifests
 date: "2026-06-07T22:35:02-07:00"
 summary: |
   Cargo scripts are single-file packages written in Rust. They are also valid Cargo manifests for built-in and popular commands like clippy.
-category: rust
 tags:
-  - rust
+  - rustlang
   - cargo
   - clap
-  - tips
+  - tip
 atUri: at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mnr2gfxy372r
 aliases:
   - /rust/2026/06/08/cargo-scripts-are-also-manifests.html

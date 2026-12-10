@@ -4,7 +4,6 @@ date: "2026-08-16T00:52:24-07:00"
 image: /posts/im-a-masochist-on-zwift/zwift-masochist.jpg
 summary: >
   I climbed Alpe du Zwift 25 times in Zwift and earned the Masochist badge.
-category: sport
 tags:
   - cycling
   - zwift

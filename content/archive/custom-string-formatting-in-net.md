@@ -5,9 +5,9 @@ origin: https://www.codeproject.com/Articles/6533/Custom-String-Formatting-in-NE
 summary: >-
   Discusses the implementation of custom format providers for existing types
   and custom formatting for user-defined types.
-categories: CodeProject
 tags:
   - csharp
+  - codeproject
 url: /archive/codeproject/custom-string-formatting-in-net.html
 ---
 

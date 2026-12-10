@@ -1,15 +1,11 @@
 {{- /* Enforce post conventions; drafts only warn so they can be previewed. */ -}}
 {{- $problems := slice -}}
-{{- $summary := .Params.summary | default "" | strings.TrimSpace -}}
+{{- $summary := .RawSummary | default "" | strings.TrimSpace -}}
 {{- if or (not $summary) (strings.Contains $summary "TODO") -}}
   {{- $problems = $problems | append "summary is missing or still contains TODO" -}}
 {{- end -}}
-{{- with .Params.category -}}
-  {{- if not (in site.Params.categories .) -}}
-    {{- $problems = $problems | append (printf "category %q is not listed in params.categories in hugo.yaml" .) -}}
-  {{- end -}}
-{{- else -}}
-  {{- $problems = $problems | append "category is missing" -}}
+{{- if not .Params.tags -}}
+  {{- $problems = $problems | append "tags are missing" -}}
 {{- end -}}
 {{- with .Params.image -}}
   {{- if not ($.Resources.Get (path.Base .)) -}}

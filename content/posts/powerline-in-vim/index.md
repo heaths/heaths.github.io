@@ -3,7 +3,6 @@ title: Powerline in Vim
 date: "2020-05-06T00:30:00-07:00"
 summary: >
   Conditionally enable Powerline in Vim by detecting Python support and a user-installed Powerline package across different machines.
-category: tips
 tags:
   - powerline
   - tip

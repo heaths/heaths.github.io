@@ -3,11 +3,11 @@ title: Helix support for TypeSpec
 date: "2024-08-02T16:19:04-07:00"
 summary: >
   Configure TypeSpec language support in Helix with its language server, grammar, syntax highlighting, and indentation queries.
-category: tips
 tags:
   - azure
   - typespec
   - helix
+  - tip
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2as5lp2u"
 aliases:
   - /tips/2024/08/02/helix-support-for-typespec.html

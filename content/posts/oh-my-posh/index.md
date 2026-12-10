@@ -3,7 +3,6 @@ title: Oh My Posh
 date: "2023-01-01T19:14:00-08:00"
 summary: >
   Replace a long-maintained custom PowerShell prompt with an Oh My Posh theme shared across PowerShell and bash.
-category: general
 tags:
   - profile
   - terminal
