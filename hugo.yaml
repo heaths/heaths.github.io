@@ -81,13 +81,13 @@ menus:
   main:
     - name: Tags
       pageRef: /tags
-      weight: 15
+      weight: 10
     - name: Archive
       pageRef: /archive
-      weight: 10
+      weight: 20
     - name: About
       pageRef: /about
-      weight: 20
+      weight: 30
 module:
   mounts:
     - source: content
