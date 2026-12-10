@@ -1,165 +1,165 @@
 {
   "posts": {
     "content/posts/publishing-to-the-atmosphere/index.md": {
-      "contentHash": "2fdd1058a0e76067474459ae1915f28a83bca79025be1cf162517318d85b8ff8",
+      "contentHash": "4e87e7ec99e4be4d090a8b54891ba4bf757ab887737c90d31e1b423507de3239",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2akmjf2n",
-      "lastPublished": "2026-11-23T08:58:26.464Z",
+      "lastPublished": "2026-12-10T12:15:22.934Z",
       "slug": "publishing-to-the-atmosphere"
     },
     "content/posts/cross-compiling-x64-on-aarch64/index.md": {
-      "contentHash": "90336bdf8c051764002feca82b21867489780dbc1ed15dfaf059f46a6950aff4",
+      "contentHash": "7d016cea9b3ace80fac07ba10ecf14f616d5bbf42e0aec39e17ba4b09b064875",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2apavz2r",
-      "lastPublished": "2026-11-23T08:58:26.504Z",
+      "lastPublished": "2026-12-10T12:15:23.115Z",
       "slug": "cross-compiling-x64-on-aarch64"
     },
     "content/posts/cleaning-up-rust/index.md": {
-      "contentHash": "933f90661299de518d5a9668fe36dc1259e296e07dc78018b73b2638d9e7f7d0",
+      "contentHash": "51ef42241d909906df80df3280f1f4dfeae31d3a18ef0df077325e716ab71dae",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2aqe4f2n",
-      "lastPublished": "2026-11-23T08:58:26.542Z",
+      "lastPublished": "2026-12-10T12:15:23.301Z",
       "slug": "cleaning-up-rust"
     },
     "content/posts/12-months-over-7000m/index.md": {
-      "contentHash": "d3f18095ada1b9666156230e8bff48d534220e1bba1b3bc274b0b277d022ae7d",
+      "contentHash": "9484c5a2611fb168649ac3e617aaf3b4e9b7a2228ca0cd06f146079570f6e6bc",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2argi32b",
-      "lastPublished": "2026-11-23T08:58:26.581Z",
+      "lastPublished": "2026-12-10T12:15:23.482Z",
       "slug": "12-months-over-7000m"
     },
     "content/posts/helix-support-for-typespec/index.md": {
-      "contentHash": "ee4fc98f77c98bd6a957fa09311f834d9a3bc7959ad5c230313243ab1baaef6b",
+      "contentHash": "7e597a884ddef98d46755d7fe4a2d6babe65b169df3aa927449413faa1cfd88a",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2as5lp2u",
-      "lastPublished": "2026-11-23T08:58:26.622Z",
+      "lastPublished": "2026-12-10T12:15:23.665Z",
       "slug": "helix-support-for-typespec"
     },
     "content/posts/using-1password-for-git-ssh-signatures-in-wsl/index.md": {
-      "contentHash": "6f87695b5fb198746cd7baf13304b3fb9e2215b5749609ce3f1fde57aedb60c9",
+      "contentHash": "3aaa719efea17f85f239f7a3a1d1d0fde87e8598f59448646eae2f7f7f7352fc",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2atatr2r",
-      "lastPublished": "2026-11-23T08:58:26.658Z",
+      "lastPublished": "2026-12-10T12:15:23.845Z",
       "slug": "using-1password-for-git-ssh-signatures-in-wsl"
     },
     "content/posts/oh-my-posh/index.md": {
-      "contentHash": "82d5e8a89da86f1ad7640817d94913e2dbf8f06f67b2a8a56f08265dae82cf4e",
+      "contentHash": "f2e351b12152dacb6408f98a49000454b8af370d8b238f9e1d757b9cd72b85f1",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2aucxg2x",
-      "lastPublished": "2026-11-26T21:58:22.571Z",
+      "lastPublished": "2026-12-10T12:15:24.017Z",
       "slug": "oh-my-posh"
     },
     "content/posts/on-mastodon/index.md": {
-      "contentHash": "e70b51a4cdd0a9aa6b349ae979fbb7f1d38d98b2ce303bfdeb92fd36200e3284",
+      "contentHash": "c36daa80c0acd525bb83407965a75d7c1da88bddafbbc7e13bf37e1fa5f180cd",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2ave2z2b",
-      "lastPublished": "2026-11-23T08:58:26.737Z",
+      "lastPublished": "2026-12-10T12:15:24.181Z",
       "slug": "on-mastodon"
     },
     "content/posts/git-sync-any-branch/index.md": {
-      "contentHash": "c747b2105666ea578da3cc24108f55e07edb09c80c60c4abc542cad58bf8fe57",
+      "contentHash": "ae3632f7dda83ccfe9c37646a97850496c457b951c255c6bbf317a554a0f5d4e",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2awkp527",
-      "lastPublished": "2026-11-23T08:58:26.818Z",
+      "lastPublished": "2026-12-10T12:15:24.558Z",
       "slug": "git-sync-any-branch"
     },
     "content/posts/gh-table-formatting/index.md": {
-      "contentHash": "35028ddec6b1045c794e75b0f5aedd1950a0f271c8ff85d84a8dd6f02230348e",
+      "contentHash": "0bc421a48577a7208c620caa23dcedd940f896257df666b654ce638e55052fba",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2axkhw2x",
-      "lastPublished": "2026-11-26T21:58:22.768Z",
+      "lastPublished": "2026-12-10T12:15:24.740Z",
       "slug": "gh-table-formatting"
     },
     "content/posts/gh-alias-set-from-stdin/index.md": {
-      "contentHash": "9f9639d0799b5e87f9c3f8aac24beb4eb6f81862ae6b0e5ccbb1bc48a2e8032c",
+      "contentHash": "055963aa91a13daf29eac967801b0c9abf014c04b63c25347b8e7386d4143ff1",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2ayput2b",
-      "lastPublished": "2026-11-23T08:58:26.909Z",
+      "lastPublished": "2026-12-10T12:15:24.919Z",
       "slug": "gh-alias-set-from-stdin"
     },
     "content/posts/gh-user/index.md": {
-      "contentHash": "a4007a3493192144846f421133b881004e766b76f14492575fa1522c826d4638",
+      "contentHash": "bfe1030435ae83bfa64f785aca2439febdbff2a3158bc3958cac5946ac2cbaf1",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2azh4x2w",
-      "lastPublished": "2026-11-26T21:58:22.981Z",
+      "lastPublished": "2026-12-10T12:15:25.099Z",
       "slug": "gh-user"
     },
     "content/posts/configure-multiple-clocks/index.md": {
-      "contentHash": "ad963a30b9d6e9790ab61fad158ea283f299261a4ce6e7d484d553f6abf626c8",
+      "contentHash": "4cd18636e3e74fe3dbd7689324079f4655df0f16cd0f6a0e5ff0d6c2cc96149e",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2b2q3z2r",
-      "lastPublished": "2026-11-26T21:58:23.182Z",
+      "lastPublished": "2026-12-10T12:15:25.285Z",
       "slug": "configure-multiple-clocks"
     },
     "content/posts/debugging-tests-in-linux-containers-with-visual-studio/index.md": {
-      "contentHash": "db17d40e1d2f79cf05d702f80e53c1901d598aad60238f1f7255e716471387f2",
+      "contentHash": "7faa4126d01b55371e05acb7db2d219519b7cc509e8585d029ad040a7a2b0d65",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2b3oe62t",
-      "lastPublished": "2026-11-26T21:58:23.374Z",
+      "lastPublished": "2026-12-10T12:15:25.470Z",
       "slug": "debugging-tests-in-linux-containers-with-visual-studio"
     },
     "content/posts/getting-back-to-good-state-in-git/index.md": {
-      "contentHash": "c6912089787db31b1bdf9435ffaa2a98b154c0ed320f743bde5318661fc174dc",
+      "contentHash": "94ff542f43980dfd80a9cd1537a4cdb9c4548531508c47240580db955771ff09",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2b4qig2x",
-      "lastPublished": "2026-11-23T08:58:27.121Z",
+      "lastPublished": "2026-12-10T12:15:25.652Z",
       "slug": "getting-back-to-good-state-in-git"
     },
     "content/posts/azure-cli-in-bash/index.md": {
-      "contentHash": "15a39ec84de214789ba437007339199f0b8f0965a7c4efc1a54753ab63cb2bc0",
+      "contentHash": "1df374b6e70b4b731894b2822b85b6e93a5666aa45bd72ca97d1d3a1d0e098be",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2b5q6v27",
-      "lastPublished": "2026-11-23T08:58:27.160Z",
+      "lastPublished": "2026-12-10T12:15:25.831Z",
       "slug": "azure-cli-in-bash"
     },
     "content/posts/git-sync/index.md": {
-      "contentHash": "27b3d63b019c22ac1be310412f17b5839571c330550486db004afe234078a622",
+      "contentHash": "78dbe7ac471a9f75198552f3812b5a023fb687dfeb1e7aab3db60e5c58a9fa3f",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2b6ntt2p",
-      "lastPublished": "2026-11-23T08:58:27.197Z",
+      "lastPublished": "2026-12-10T12:15:26.008Z",
       "slug": "git-sync"
     },
     "content/posts/fixing-time-drift-in-docker-on-wsl2/index.md": {
-      "contentHash": "3abfe75d526890463111be070a4d2f7f42282b670e81419ec900c9b60a02b7a0",
+      "contentHash": "7476bc9c13d6aac2f01e82f5c6c8e28bf5a572edee9b37ba86227f4499c8b880",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2b7mdt22",
-      "lastPublished": "2026-11-23T08:58:27.233Z",
+      "lastPublished": "2026-12-10T12:15:26.184Z",
       "slug": "fixing-time-drift-in-docker-on-wsl2"
     },
     "content/posts/simple-wix-project/index.md": {
-      "contentHash": "4efe7efd545db692bb0ce27a6ee83ece13f50bad3a7214e12af14653303b0fee",
+      "contentHash": "e9db48bff4be25c29b6fcddef9ab76e0b2a76222b2ba74da024546c54dd33b67",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2banlt2y",
-      "lastPublished": "2026-11-23T08:58:27.274Z",
+      "lastPublished": "2026-12-10T12:15:26.353Z",
       "slug": "simple-wix-project"
     },
     "content/posts/get-azure-search-keys-in-arm-templates/index.md": {
-      "contentHash": "d23491207c917ae4055bb1cbed2d0f960e97cbc73973d6e4322359a215e867bd",
+      "contentHash": "1a4c163a42dcf2e9f387ed42dce40356d39f9150425aa0fb57f3659eb27c4ece",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2bbhw322",
-      "lastPublished": "2026-11-23T08:58:27.314Z",
+      "lastPublished": "2026-12-10T12:15:26.538Z",
       "slug": "get-azure-search-keys-in-arm-templates"
     },
     "content/posts/powerline-in-vim/index.md": {
-      "contentHash": "6b7232b0a5b3e5c2667913f844079271f30b9fd6eec89c92d24e2ed3f270809c",
+      "contentHash": "a466a3c57bcaa793458e649d2f4d9093dbb7a8a29729021b23c2d044de30a8e1",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2bchkn27",
-      "lastPublished": "2026-11-23T08:58:27.354Z",
+      "lastPublished": "2026-12-10T12:15:26.704Z",
       "slug": "powerline-in-vim"
     },
     "content/posts/trace-azure-sdk-for-net/index.md": {
-      "contentHash": "969ef0ce7d5f1e3fabf91fa420cbb5d2ee48618d1c7294f9e46ff412d849fc45",
+      "contentHash": "192b30228661a72a1a3e00bcb99d6238b41efc1f4eac839995d6db789a23247b",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2bdfew2x",
-      "lastPublished": "2026-11-23T08:58:27.392Z",
+      "lastPublished": "2026-12-10T12:15:26.891Z",
       "slug": "trace-azure-sdk-for-net"
     },
     "content/posts/rebasing-commits-on-one-topic-branch-onto-another-branch/index.md": {
-      "contentHash": "878a2e091da245bf2e3e146f66404c2eec57b6a113e37fde693f03419d2fc799",
+      "contentHash": "8d1a5e461408426792614ba06ad12ad1477a733291ad044bf6d3fa82bb644012",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2bef3f27",
-      "lastPublished": "2026-11-23T08:58:27.433Z",
+      "lastPublished": "2026-12-10T12:15:27.060Z",
       "slug": "rebasing-commits-on-one-topic-branch-onto-another-branch"
     },
     "content/posts/welcome-to-my-blog/index.md": {
-      "contentHash": "45cd2c1dd24ea85a22e732d20ede2135408991f9c444eec3907c75e557e706c6",
+      "contentHash": "5218cd1a07a4ebdd880e7d2e534da0eb16d340170e0d5f8189cde98c21687923",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2bfbyd22",
-      "lastPublished": "2026-11-23T08:58:27.471Z",
+      "lastPublished": "2026-12-10T12:15:27.232Z",
       "slug": "welcome-to-my-blog"
     },
     "content/posts/reduce-fetch-and-checkout-times-in-git/index.md": {
-      "contentHash": "9e3470c4116fefaef2b216c71c37dbad413ea6e9f562cfa12acf98ab615ac3e7",
+      "contentHash": "d9094fc6924f183cf90d1a40ac09ca90f87071f9abfc3265408c6f9357bb8bfe",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr3dkfi322",
-      "lastPublished": "2026-11-23T08:58:26.782Z",
+      "lastPublished": "2026-12-10T12:15:24.379Z",
       "slug": "reduce-fetch-and-checkout-times-in-git"
     },
     "content/posts/cleaning-up-rust-made-easier/index.md": {
-      "contentHash": "e05f76a9c73f8cd116c45ccf7bfa86b275caf25d3e1b271876191bd701b01007",
+      "contentHash": "b758abf045550773d0a265114cadb57145090e75ad3c4467e149b9ef35ec3f7c",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mhkj26txqp2b",
-      "lastPublished": "2026-11-23T08:58:26.432Z",
+      "lastPublished": "2026-12-10T12:15:22.766Z",
       "slug": "cleaning-up-rust-made-easier"
     },
     "content/posts/making-the-key-version-required-for-key-vault-cryptography-apis/index.md": {
-      "contentHash": "cce5c1cfd241e52b6ef3d602a81de4ad93010a5e06df1453f65d626eaa4f9304",
+      "contentHash": "1b57ab5177bfe9255cae7fad1cb39796c6f11219ea461a03f435c8b69357e915",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mixnsl7nfe25",
-      "lastPublished": "2026-11-23T08:58:26.398Z",
+      "lastPublished": "2026-12-10T12:15:22.588Z",
       "slug": "making-the-key-version-required-for-key-vault-cryptography-apis",
       "bskyPostRef": {
         "uri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/app.bsky.feed.post/3mixnslatkn25",
@@ -167,9 +167,9 @@
       }
     },
     "content/posts/we-all-make-mistakes/index.md": {
-      "contentHash": "8c46d46e3ad3ed1d0a3e72564a7d8b1d8745bc01b19613d34f837eab33767cfa",
+      "contentHash": "ed0296ba9453f167e6a9f0d5285324639612fe42b6a366ee9bfd079b7f84fa63",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mjqwgevm2i2d",
-      "lastPublished": "2026-11-23T08:58:26.364Z",
+      "lastPublished": "2026-12-10T12:15:22.422Z",
       "slug": "we-all-make-mistakes",
       "bskyPostRef": {
         "uri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/app.bsky.feed.post/3mjqxekz7dk2q",
@@ -177,9 +177,9 @@
       }
     },
     "content/posts/light-and-dark-themes-for-my-blog/index.md": {
-      "contentHash": "59384b74984b9123ba4e5dad3d4a392475bb2489017952d0075e58aac682f556",
+      "contentHash": "18788f84641a2a676eba8d36abf398b2a5985394037afa943614e4702140a365",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mjvwnyj4cb2t",
-      "lastPublished": "2026-11-26T21:58:22.383Z",
+      "lastPublished": "2026-12-10T12:15:22.252Z",
       "slug": "light-and-dark-themes-for-my-blog",
       "bskyPostRef": {
         "uri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/app.bsky.feed.post/3mjvwnykcec2m",
@@ -187,9 +187,9 @@
       }
     },
     "content/posts/improving-the-azure-sdk-developer-experience-with-mcp/index.md": {
-      "contentHash": "8962935c759f5a186884f7b15cf38e356a58de525fab09a2fe28a92cecf1d6d2",
+      "contentHash": "2313a9b737d4a14168e448d50d81d8695d7d976e28c9d5d870d66a493b7a1ee5",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mkruperrgt2t",
-      "lastPublished": "2026-11-23T08:58:26.014Z",
+      "lastPublished": "2026-12-10T12:15:21.527Z",
       "slug": "improving-the-azure-sdk-developer-experience-with-mcp",
       "bskyPostRef": {
         "uri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/app.bsky.feed.post/3mkrupf57sa2s",
@@ -197,9 +197,9 @@
       }
     },
     "content/posts/cooler-theme-palette/index.md": {
-      "contentHash": "83fa49af213d719c2d502bec7baf8ca4ff256f93fa89dd0f487f6d2ac5b80be0",
+      "contentHash": "97b3fbba7f2adae6921cfe12c8ba85681a15609b640dd4b4b051194cc71d3a89",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mkwni3gioi2x",
-      "lastPublished": "2026-11-26T21:58:21.798Z",
+      "lastPublished": "2026-12-10T12:15:20.951Z",
       "slug": "cooler-theme-palette",
       "bskyPostRef": {
         "uri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/app.bsky.feed.post/3mkwni3ww7u2m",
@@ -207,9 +207,9 @@
       }
     },
     "content/posts/initial-stable-release-of-azure-sdk-for-rust/index.md": {
-      "contentHash": "698c9878ca5bd320cd115835d5fb63fc322668838efd8740a4388316f2ad90fa",
+      "contentHash": "c6ce453284574b02299863034e6580b2fbcde122a17308383dc6ad62ea7e75c3",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mlx6vipoaw2x",
-      "lastPublished": "2026-11-26T21:58:21.158Z",
+      "lastPublished": "2026-12-10T12:15:20.168Z",
       "slug": "initial-stable-release-of-azure-sdk-for-rust",
       "bskyPostRef": {
         "uri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/app.bsky.feed.post/3mlx6vj5v2b2q",
@@ -217,9 +217,9 @@
       }
     },
     "content/posts/support-for-enhanced-links-in-sequoia/index.md": {
-      "contentHash": "bdfae7308ca870d9c8a4478478d97f572ee82aebcbfac13ad3ec94605f48277e",
+      "contentHash": "ab6436e36998b1e7caa2cc00b9d805f34411d8f39399981f1d54c63be0a1d80d",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mmlhgo33nj25",
-      "lastPublished": "2026-11-23T08:58:25.058Z",
+      "lastPublished": "2026-12-10T12:15:19.647Z",
       "slug": "support-for-enhanced-links-in-sequoia",
       "bskyPostRef": {
         "uri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/app.bsky.feed.post/3mmlhgo45ny2x",
@@ -227,9 +227,9 @@
       }
     },
     "content/posts/introducing-the-sequoia-recommend-button/index.md": {
-      "contentHash": "dc9f4c5edc81fbe62a11ca4b98d904ed41f642e2c4810e48df93f96aa6a4c39d",
+      "contentHash": "2422f9fb6c7cd480e8a2e512e05f3fb53ab809a4ec65b54fc238786e57612739",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mn4upg7a4z2h",
-      "lastPublished": "2026-11-26T21:58:20.532Z",
+      "lastPublished": "2026-12-10T12:15:19.479Z",
       "slug": "introducing-the-sequoia-recommend-button",
       "bskyPostRef": {
         "uri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/app.bsky.feed.post/3mn4upgujo62n",
@@ -237,9 +237,9 @@
       }
     },
     "content/posts/cargo-scripts-are-also-manifests/index.md": {
-      "contentHash": "f499aa8ab54d2a81d8970c43d695c4efa20ee949641ba7e6424ea723a5e0959b",
+      "contentHash": "0bf668c8fbe3fef7dac6914ae02aabf24c474ce94535734818dc0064e5d18c6b",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mnr2gfxy372r",
-      "lastPublished": "2026-11-23T08:58:24.692Z",
+      "lastPublished": "2026-12-10T12:15:18.879Z",
       "slug": "cargo-scripts-are-also-manifests",
       "bskyPostRef": {
         "uri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/app.bsky.feed.post/3mnr2gfymfz2k",
@@ -247,9 +247,9 @@
       }
     },
     "content/posts/apropos-of-power-tools/index.md": {
-      "contentHash": "4566896fa8f6f5cd1aff58fb37089cd5a51f7927ee8828b6735d7beed8d52278",
+      "contentHash": "9a4b5d435b106f835fc2e89efaae3348869d7ba159d231bc0d2bb61798dfa7ab",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mop7huti2e2n",
-      "lastPublished": "2026-11-26T21:58:20.017Z",
+      "lastPublished": "2026-12-10T12:15:18.681Z",
       "slug": "apropos-of-power-tools",
       "bskyPostRef": {
         "uri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/app.bsky.feed.post/3mop7hvikhe2b",
@@ -257,9 +257,9 @@
       }
     },
     "content/posts/im-a-masochist-on-zwift/index.md": {
-      "contentHash": "c668e592274cd265ab7def44a7f438c2bf5b998fcb90163cca8a514e0af2b7bc",
+      "contentHash": "f2f9297b623279bc55973c44da0b5fe30a52027c51033c0a49e9c8dc5df023a5",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mt6rlvukj62c",
-      "lastPublished": "2026-11-26T21:58:19.446Z",
+      "lastPublished": "2026-12-10T12:15:18.122Z",
       "slug": "im-a-masochist-on-zwift",
       "bskyPostRef": {
         "uri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/app.bsky.feed.post/3mt6rlwzdbg2c",
@@ -267,9 +267,9 @@
       }
     },
     "content/posts/newspaper-clipping-of-debate-state-champion/index.md": {
-      "contentHash": "92fda8a52e73ca3057130d1e56ff612707557e8206ff2a039e3b63e81808c01f",
+      "contentHash": "18474c247b386fbc3f6fd581ac895e7b6f119c9018391ba925537984d2613f2b",
       "atUri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mzwlm7ngw22w",
-      "lastPublished": "2026-11-26T21:58:18.219Z",
+      "lastPublished": "2026-12-10T12:15:17.370Z",
       "slug": "newspaper-clipping-of-debate-state-champion",
       "bskyPostRef": {
         "uri": "at://did:plc:tg3tb5wukiml4xmxml6qm637/app.bsky.feed.post/3mzwlmaqroc2j",
