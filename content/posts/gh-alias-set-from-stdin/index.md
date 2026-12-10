@@ -2,12 +2,11 @@
 title: Add aliases to GitHub CLI from stdin
 date: "2021-05-19T16:15:30-07:00"
 summary: Add multiline aliases or aliases with mixed quotes easily with gh version 1.10.
-category: tips
 tags:
   - github
   - git
   - productivity
-  - tips
+  - tip
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2ayput2b"
 aliases:
   - /tips/2021/05/19/gh-alias-set-from-stdin.html

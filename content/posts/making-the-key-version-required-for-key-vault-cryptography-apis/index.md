@@ -3,7 +3,6 @@ title: Making the key version required for Key Vault cryptography APIs
 date: "2026-04-07T22:32:00-07:00"
 summary: >
   Why we changed the key version to be a required parameters for Key Vault cryptography APIs in Azure SDK for Rust.
-category: azure
 tags:
   - azure
   - cryptography

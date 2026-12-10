@@ -32,6 +32,9 @@
       href="{{ .Permalink }}"
     />
   {{ end }}
+  {{ with .OutputFormats.Get "markdown" }}
+    <link rel="alternate" type="text/markdown" href="{{ .RelPermalink }}" />
+  {{ end }}
   {{ with .Params.atUri }}
     <link rel="site.standard.document" href="{{ . | safeURL }}" />
   {{ end }}

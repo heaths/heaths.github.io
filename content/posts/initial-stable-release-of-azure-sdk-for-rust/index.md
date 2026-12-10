@@ -4,11 +4,10 @@ date: "2026-05-15T20:12:12-07:00"
 image: /posts/initial-stable-release-of-azure-sdk-for-rust/rust-cake.jpg
 summary: >
   I'm excited to announce our initial stable release of the Azure SDK for Rust including Storage blobs and queues, and Key Vault secrets, keys, and certificates.
-category: azure
 tags:
-  - rust
   - rustlang
   - azure-sdk
+  - azure
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mlx6vipoaw2x"
 aliases:
   - /azure/2026/05/16/initial-stable-release-of-azure-sdk-for-rust.html

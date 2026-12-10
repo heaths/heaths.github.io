@@ -4,7 +4,6 @@ date: "2026-11-09T19:55:17-08:00"
 summary: |
   A newspaper clipping about my state championship win and national qualification for congressional debate, from April, 1996.
 image: /posts/newspaper-clipping-of-debate-state-champion/news-national-debate.jpg
-category: history
 tags:
   - debate
   - newspaper

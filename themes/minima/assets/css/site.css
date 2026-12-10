@@ -704,6 +704,27 @@ hr {
   border-radius: 999px;
 }
 
+/* Tag badges link to their tag pages. */
+a.badge {
+  color: var(--blue-900);
+
+  &:hover {
+    color: var(--blue-900);
+    text-decoration: none;
+    background-color: var(--blue-200);
+  }
+}
+
+.badge-count {
+  margin-left: var(--space-1);
+  font-weight: 400;
+  color: var(--blue-700);
+}
+
+.tag-cloud {
+  margin-top: var(--space-4);
+}
+
 .footnotes {
   margin-block-start: var(--space-8);
   font: var(--text-small);

@@ -3,10 +3,10 @@ title: Fixing Time Drift in Docker on WSL2
 date: "2020-05-23T10:00:00-07:00"
 summary: >
   Fix Docker package installation failures caused by clock drift after sleep by synchronizing the WSL2 system clock with hwclock.
-category: troubleshooting
 tags:
   - docker
-  - wsl2
+  - wsl
+  - troubleshooting
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2b7mdt22"
 aliases:
   - /troubleshooting/2020/05/23/fixing-time-drift-in-docker-on-wsl2.html

@@ -3,9 +3,9 @@ title: git sync any branch
 date: "2021-08-30T19:40:00-07:00"
 summary: >
   Update a git sync alias to synchronize a fork with any upstream branch while defaulting to main when no branch is specified.
-category: tips
 tags:
   - git
+  - tip
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2awkp527"
 aliases:
   - /tips/2021/08/31/git-sync-any-branch.html

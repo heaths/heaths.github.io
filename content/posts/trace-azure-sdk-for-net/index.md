@@ -3,10 +3,9 @@ title: Tracing Azure SDK for .NET
 date: "2020-02-04T03:18:00-08:00"
 summary: >
   Capture Azure SDK for .NET diagnostics with dotnet trace, including request and response content when logging is enabled.
-category: azure
 tags:
   - azure
-  - azuresdk
+  - azure-sdk
   - csharp
   - tip
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2bdfew2x"

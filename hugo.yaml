@@ -7,22 +7,27 @@ enableRobotsTXT: true
 caches:
   images:
     dir: :cacheDir/images
-disableKinds:
-  - taxonomy
-  - term
+capitalizeListTitles: false
 pagination:
   pagerSize: 10
 permalinks:
   page:
     posts: /posts/:contentbasename/
 taxonomies:
-  category: category
   tag: tags
 outputs:
   home:
     - HTML
     - RSS
+    - tagindex
+    - searchindex
+  page:
+    - HTML
   section:
+    - HTML
+  taxonomy:
+    - HTML
+  term:
     - HTML
 mediaTypes:
   application/atom+xml:
@@ -32,6 +37,23 @@ outputFormats:
   RSS:
     mediaType: application/atom+xml
     baseName: feed
+  markdown:
+    mediaType: text/markdown
+    baseName: index
+    isPlainText: true
+    rel: alternate
+  tagindex:
+    mediaType: application/json
+    baseName: tags
+    path: data
+    isPlainText: true
+    notAlternative: true
+  searchindex:
+    mediaType: application/json
+    baseName: search
+    path: data
+    isPlainText: true
+    notAlternative: true
 params:
   author: Heath Stewart
   email: heaths@heaths.dev
@@ -42,16 +64,6 @@ params:
     picked up along the way. Occasionally about my backpacking and mountaineering
     adventures with friends and family.
   show_excerpts: true
-  categories:
-    - atproto
-    - azure
-    - general
-    - history
-    - rust
-    - setup
-    - sport
-    - tips
-    - troubleshooting
   minima:
     social_links:
       - name: github
@@ -70,6 +82,9 @@ menus:
     - name: Archive
       pageRef: /archive
       weight: 10
+    - name: Tags
+      pageRef: /tags
+      weight: 15
     - name: About
       pageRef: /about
       weight: 20
@@ -113,4 +128,11 @@ cascade:
   - params:
       author: Heath Stewart
     target:
+      path: /posts/**
+  # Posts also publish their source as Markdown at /posts/<slug>/index.md.
+  - outputs:
+      - HTML
+      - markdown
+    target:
+      kind: page
       path: /posts/**

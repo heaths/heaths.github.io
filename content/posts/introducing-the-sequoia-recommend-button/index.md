@@ -4,7 +4,6 @@ date: "2026-05-30T22:19:15-07:00"
 summary: >
   The sequoia-recommend button lets readers recommend your Sequoia posts directly from your site using their Bluesky account.
 image: /posts/introducing-the-sequoia-recommend-button/sequoia-recommend.jpg
-category: atproto
 tags:
   - atproto
   - javascript

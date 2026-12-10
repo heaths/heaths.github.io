@@ -1,0 +1,19 @@
+{{ define "main" }}
+  <div class="home">
+    <h1 class="page-heading">Tagged “{{ .Title }}”</h1>
+    {{ .Content }}
+    <ul class="post-list">
+      {{ range .Pages.ByDate.Reverse }}
+        <li>
+          <span class="post-meta">
+            {{ .Date.Format site.Params.minima.date_format }}
+          </span>
+          <h3>
+            <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </h3>
+          {{ if site.Params.show_excerpts }}{{ .Summary }}{{ end }}
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+{{ end }}

@@ -4,7 +4,6 @@ date: "2026-04-19T23:48:45-07:00"
 image: /posts/light-and-dark-themes-for-my-blog/kraken-theme.jpg
 summary: >
   I added light and dark themes to my blog along with some responsive fixes on smaller screens with a little help.
-category: general
 tags:
   - blog
   - copilot

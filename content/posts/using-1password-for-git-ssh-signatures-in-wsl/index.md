@@ -3,11 +3,11 @@ title: Using 1Password for git SSH signatures in WSL
 date: "2023-05-19T10:02:00-07:00"
 summary: >
   Connect WSL to the 1Password SSH agent on Windows with socat and npiperelay to sign Git commits without an extra startup service.
-category: tips
 tags:
   - git
   - ssh
   - wsl
+  - tip
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2atatr2r"
 aliases:
   - /tips/2023/05/19/using-1password-for-git-ssh-signatures-in-wsl.html

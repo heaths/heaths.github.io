@@ -2,12 +2,11 @@
 title: Table formatting in GitHub CLI 2.0
 date: "2021-08-24T11:00:00-07:00"
 summary: Use table formatting functions in template to get the same great table output as with built-in GitHub CLI commands.
-category: tips
 tags:
   - github
   - git
   - productivity
-  - tips
+  - tip
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2axkhw2x"
 aliases:
   - /tips/2021/08/24/gh-table-formatting.html

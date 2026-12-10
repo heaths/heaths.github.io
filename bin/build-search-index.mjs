@@ -1,0 +1,32 @@
+// Build a MiniSearch index from data/search.json in the built site (public/ or $SITE_OUTPUT).
+// Writes data/search-index.json: { options, index }. Load it with the same MiniSearch version:
+//   MiniSearch.loadJS(data.index, data.options)
+import fs from "node:fs";
+import path from "node:path";
+import MiniSearch from "minisearch";
+
+const repo = path.resolve(import.meta.dirname, "..");
+const root = path.resolve(repo, process.env.SITE_OUTPUT ?? "public");
+const source = path.join(root, "data/search.json");
+const target = path.join(root, "data/search-index.json");
+
+export const options = {
+  idField: "url",
+  // Arrays such as tags are indexed by the default tokenizer as comma-separated text.
+  fields: ["title", "tags", "summary", "content"],
+  storeFields: ["title", "url", "markdown", "date", "summary", "tags"],
+  searchOptions: {
+    boost: { title: 3, tags: 2, summary: 1.5 },
+    prefix: true,
+    fuzzy: 0.2,
+  },
+};
+
+const { pages } = JSON.parse(fs.readFileSync(source, "utf8"));
+const search = new MiniSearch(options);
+search.addAll(pages);
+
+fs.writeFileSync(target, JSON.stringify({ options, index: search.toJSON() }));
+console.log(
+  `Indexed ${pages.length} pages in ${path.relative(repo, target)} (${fs.statSync(target).size} bytes)`,
+);

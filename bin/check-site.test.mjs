@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { before, test } from "node:test";
 import { Parser } from "htmlparser2";
+import MiniSearch from "minisearch";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const root = path.resolve(repo, process.env.SITE_OUTPUT ?? "public");
@@ -26,6 +27,7 @@ function parsePage(file) {
     source: fs.readFileSync(file, "utf8"),
     links: [],
     canonical: undefined,
+    markdown: undefined,
     discovery: {},
     refresh: undefined,
     postLinks: [],
@@ -34,6 +36,8 @@ function parsePage(file) {
     onopentag(tag, attrs) {
       if (tag === "link") {
         if (attrs.rel === "canonical") page.canonical = attrs.href;
+        else if (attrs.rel === "alternate" && attrs.type === "text/markdown")
+          page.markdown = attrs.href;
         else if (
           ["site.standard.document", "site.standard.publication"].includes(
             attrs.rel,
@@ -124,7 +128,16 @@ before(() => {
     if (field("draft") === "true" || Date.parse(field("date")) > Date.now())
       continue;
     const permalink = `/posts/${entry.name}/`;
-    posts.set(permalink, { name: entry.name, atUri: field("atUri") });
+    posts.set(permalink, {
+      name: entry.name,
+      title: field("title"),
+      atUri: field("atUri"),
+      tags: (front.match(/^tags:\n((?: {2}- .+\n)+)/m)?.[1] ?? "")
+        .split("\n")
+        .filter(Boolean)
+        .map((line) => line.replace(/^ {2}- /, "").replace(/^["']|["']$/g, ""))
+        .sort(),
+    });
     const list = front.match(/^aliases:\n((?: {2}- .+\n)+)/m)?.[1] ?? "";
     for (const [, alias] of list.matchAll(/^ {2}- (.+)$/gm))
       aliases.set(
@@ -280,4 +293,70 @@ test("sitemap lists every post", () => {
       locations.has(origin + permalink),
       `Post missing from sitemap: ${permalink}`,
     );
+});
+
+const readJson = (name) =>
+  JSON.parse(fs.readFileSync(path.join(root, name), "utf8"));
+
+test("tag pages list every tagged post", () => {
+  const { tags, pages: tagged } = readJson("data/tags.json");
+  const byUrl = new Map(tagged.map((page) => [page.url, page]));
+  for (const [permalink, { tags: expected }] of posts) {
+    assert.ok(expected.length, `${permalink}: no tags`);
+    const url = origin + permalink;
+    assert.ok(byUrl.get(url)?.title, `Post missing from tags.json: ${url}`);
+    assert.deepEqual(
+      tags.filter((tag) => tag.pages.includes(url)).map((tag) => tag.name),
+      expected,
+      permalink,
+    );
+  }
+  assert.ok(pages.get("tags/index.html"), "Missing tags page.");
+  for (const { name, url, count, pages: urls } of tags) {
+    assert.equal(count, urls.length, name);
+    for (const page of urls)
+      assert.ok(byUrl.has(page), `${name}: ${page} missing from pages`);
+    const term = pages.get(outputFile(url));
+    assert.ok(term, `Missing tag page: ${url}`);
+    assert.deepEqual(
+      term.postLinks.map((link) => origin + link),
+      urls,
+      `Tag page lists different posts: ${url}`,
+    );
+  }
+});
+
+test("posts publish their Markdown", () => {
+  for (const [permalink, { title }] of posts) {
+    const html = pages.get(outputFile(permalink));
+    assert.equal(html.markdown, `${permalink}index.md`, permalink);
+    const markdown = fs.readFileSync(
+      path.join(root, outputFile(html.markdown)),
+      "utf8",
+    );
+    assert.match(markdown, /^---\n[^]*?\n---\n\n# /, permalink);
+    assert.ok(markdown.includes(`url: ${origin}${permalink}\n`), permalink);
+    assert.ok(markdown.includes(`# ${title}`), permalink);
+    assert.doesNotMatch(markdown, /\{\{[<%]/, `${permalink}: shortcode`);
+  }
+});
+
+test("search index finds every post", () => {
+  const { pages: documents } = readJson("data/search.json");
+  const { options, index } = readJson("data/search-index.json");
+  const search = MiniSearch.loadJS(index, options);
+  for (const [permalink, { title }] of posts) {
+    const url = origin + permalink;
+    assert.ok(
+      documents.find((page) => page.url === url)?.content,
+      `Post missing from search.json: ${permalink}`,
+    );
+    assert.ok(
+      search
+        .search(title)
+        .slice(0, 5)
+        .some((result) => result.url === url),
+      `Searching for its title doesn't find ${permalink}`,
+    );
+  }
 });

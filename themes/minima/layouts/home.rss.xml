@@ -36,8 +36,7 @@
       <author
         ><name>{{ .Params.author | default .Site.Params.author }}</name></author
       >
-      {{ with .Params.category }}<category term="{{ . }}" />{{ end }}
-      {{ range .Params.tags }}<category term="{{ . }}" />{{ end }}
+      {{ range .GetTerms "tags" }}<category term="{{ .Title }}" />{{ end }}
       <summary type="html">{{ .Summary | htmlEscape | safeHTML }}</summary>
     </entry>
   {{ end }}

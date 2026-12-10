@@ -3,7 +3,6 @@ title: Simple WiX Project
 date: "2020-05-12T22:45:00-07:00"
 summary: >
   Simplify Windows Installer authoring with a WiX project that generates component GUIDs automatically and supports reliable major upgrades.
-category: setup
 tags:
   - setup
   - wix

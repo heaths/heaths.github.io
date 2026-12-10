@@ -3,10 +3,10 @@ title: Debugging tests in Linux containers with Visual Studio
 date: "2021-04-08T19:00:00-07:00"
 summary: >
   Reproduce .NET test failures in a Linux container and attach the Visual Studio debugger to investigate the test process.
-category: tips
 tags:
   - debugging
   - visualstudio
+  - tip
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2b3oe62t"
 aliases:
   - /tips/2021/04/09/debugging-tests-in-linux-containers-with-visual-studio.html

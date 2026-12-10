@@ -3,7 +3,6 @@ title: Rebasing commits on one topic branch onto another branch
 date: "2019-11-10T16:33:00-08:00"
 summary: >
   Use git rebase --onto to move dependent topic branch commits onto the main branch without including changes from an earlier pull request.
-category: tips
 tags:
   - git
   - github

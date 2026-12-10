@@ -1,0 +1,16 @@
+{{ define "main" }}
+  <div class="home">
+    <h1 class="page-heading">{{ .Title }}</h1>
+    {{ .Content }}
+    <ul class="tags tag-cloud">
+      {{ range .Pages.ByTitle }}
+        <li>
+          <a class="badge" href="{{ .RelPermalink }}">
+            {{- .Title }}
+            <span class="badge-count">{{ len .Pages }}</span>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+{{ end }}

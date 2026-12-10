@@ -1,0 +1,6 @@
+{{- /* Every post with its plain text, for keyword search. */ -}}
+{{- $pages := slice -}}
+{{- range where site.RegularPages.ByDate.Reverse "Section" "in" (slice "posts" "archive") -}}
+  {{- $pages = $pages | append (merge (partial "page-data.html" .) (dict "content" (.Plain | htmlUnescape | strings.TrimSpace))) -}}
+{{- end -}}
+{{- dict "pages" $pages | jsonify -}}

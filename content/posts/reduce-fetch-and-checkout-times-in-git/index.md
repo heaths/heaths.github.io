@@ -3,9 +3,9 @@ title: Reduce fetch and checkout times in git
 date: "2022-06-18T00:20:31-07:00"
 summary: >
   Speed up work in large Git repositories by limiting fetched branches, using shallow clones, and checking out only needed directories.
-category: tips
 tags:
   - git
+  - tip
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr3dkfi322"
 aliases:
   - /tips/2022/06/18/reduce-fetch-and-checkout-times-in-git.html

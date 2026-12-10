@@ -60,13 +60,19 @@
     {{ .Content }}
   </div>
   <div class="post-footer">
-    {{ with .Params.tags }}
+    {{ with sort (.GetTerms "tags") "Title" }}
       <ul class="tags" aria-label="Tags">
-        {{ range sort . }}
-          <li class="badge">{{ . }}</li>
+        {{ range . }}
+          <li>
+            <a class="badge" href="{{ .RelPermalink }}" rel="tag">
+              {{- .Title -}}
+            </a>
+          </li>
         {{ end }}
       </ul>
-      <meta itemprop="keywords" content="{{ delimit (sort .) ", " }}" />
+      {{ $keywords := slice }}
+      {{ range . }}{{ $keywords = $keywords | append .Title }}{{ end }}
+      <meta itemprop="keywords" content="{{ delimit $keywords ", " }}" />
     {{ end }}
     <sequoia-recommend
       button-type="heart"

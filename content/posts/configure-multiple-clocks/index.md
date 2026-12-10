@@ -3,10 +3,9 @@ title: Configure Multiple Clocks
 date: "2021-04-16T09:35:25-07:00"
 summary: >
   Add clocks for other time zones to the Windows system tray to check the local time of colleagues around the world.
-category: tips
 tags:
   - productivity
-  - tips
+  - tip
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2b2q3z2r"
 aliases:
   - /tips/2021/04/16/configure-multiple-clocks.html

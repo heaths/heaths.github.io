@@ -40,14 +40,20 @@ date: 2025-01-15T10:00:00-08:00
 summary: >
   One or two sentences for the home page and feeds.
 image: /posts/my-post-title/cover.jpg
-category: tips
-tags: [git, tips]
+tags: [git, tip]
 ```
 
+- `tags`: required, lowercase. Reuse tags already in use (`hugo new` lists them) and don't add near-duplicates: use `tip`, `rustlang`, `azure-sdk`, and `wsl`, not `tips`, `rust`, `azuresdk`, or `wsl2`. Don't use `general`. There are no categories.
 - `summary`: required, as a folded or literal string.
 - `image`: optional; the published path of a bundle file, `/posts/<slug>/<file>`.
 - `aliases`: old URLs that redirect here. Never remove any. Keep the first one first; it's the Atom entry ID. `bin/fixtures/legacy-urls.txt` lists the URLs `npm test` requires.
 - `atUri`: never modify.
+
+## Tags and agent data
+
+- Tag pages are Hugo taxonomy pages at `/tags/` and `/tags/<tag>/`. Templates use `.GetTerms "tags"`, a term's `.Pages`, and `site.Taxonomies.tags`.
+- `npm run build` publishes `/data/tags.json`, `/data/search.json`, and `/data/search-index.json` (MiniSearch, written by `bin/build-search-index.mjs`). `minisearch` is pinned exactly because whatever loads the index must use the same version.
+- Each post also publishes its Markdown at `/posts/<slug>/index.md` (`page.markdown.md`). A shortcode used in posts needs a `_shortcodes/<name>.markdown.md` variant that renders Markdown.
 
 ## ATProto publishing
 
@@ -63,7 +69,7 @@ tags: [git, tips]
 
 ## Commits
 
-Don't stage or commit unless asked. Before committing, make sure every `content/posts/*/index.md` has a `summary`. If one is missing, write one or two sentences from the post and add it before `category`. Do that before the final checks.
+Don't stage or commit unless asked. Before committing, make sure every `content/posts/*/index.md` has a `summary`. If one is missing, write one or two sentences from the post and add it before `tags`. Do that before the final checks.
 
 ## Final checks
 

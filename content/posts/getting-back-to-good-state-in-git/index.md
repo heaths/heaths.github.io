@@ -3,7 +3,6 @@ title: Getting back to a good state in Git
 date: "2020-09-24T08:00:00-07:00"
 summary: >
   Recover a Git topic branch after an unwanted merge so you can rebase your changes and keep a pull request focused.
-category: tips
 tags:
   - git
   - tip

@@ -1,10 +1,10 @@
 ---
 title: "12 Months: Over 7000m with Strava"
 date: "2024-12-19T17:00:00-08:00"
-category: sport
 tags:
   - cycling
   - achievement
+  - sport
 summary: >
   Why I pushed myself to earn 12 months straight of Strava's 7,000m Elevation Challenge, and how I'm on track to top 100km elevation in just a year's time.
 atUri: "at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.document/3mfdr2argi32b"
