@@ -1,13 +1,17 @@
-{{- /* Tags and the pages that have them, for WebMCP tools. */ -}}
+{{- /*
+  Tags and the pages that have them, for WebMCP tools. URLs are root-relative
+  paths, such as /posts/git-sync/, so the tools resolve them against whichever
+  host serves the page.
+*/ -}}
 {{- $tags := slice -}}
 {{- range site.Taxonomies.tags.Alphabetical -}}
   {{- $urls := slice -}}
   {{- range .Pages.ByDate.Reverse -}}
-    {{- $urls = $urls | append .Permalink -}}
+    {{- $urls = $urls | append .RelPermalink -}}
   {{- end -}}
   {{- $tags = $tags | append (dict
     "name" .Page.Title
-    "url" .Page.Permalink
+    "url" .Page.RelPermalink
     "count" .Count
     "pages" $urls
   ) -}}
@@ -21,6 +25,10 @@
       {{- if ne $key "tags" -}}
         {{- $page = merge $page (dict $key $value) -}}
       {{- end -}}
+    {{- end -}}
+    {{- $page = merge $page (dict "url" .RelPermalink) -}}
+    {{- with .OutputFormats.Get "markdown" -}}
+      {{- $page = merge $page (dict "markdown" .RelPermalink) -}}
     {{- end -}}
     {{- $pages = $pages | append $page -}}
   {{- end -}}

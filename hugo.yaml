@@ -101,6 +101,8 @@ module:
       files:
         - "! .DS_Store"
         - "! **/.DS_Store"
+    - source: node_modules/@w3c/webmcp-polyfill/dist/polyfill.js
+      target: assets/js/webmcp-polyfill.js
     - source: .well-known
       target: static/.well-known
       files:
