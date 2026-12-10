@@ -49,11 +49,13 @@ tags: [git, tip]
 - `aliases`: old URLs that redirect here. Never remove any. Keep the first one first; it's the Atom entry ID. `bin/fixtures/legacy-urls.txt` lists the URLs `npm test` requires.
 - `atUri`: never modify.
 
-## Tags and agent data
+## Tags, agent data, and WebMCP
 
 - Tag pages are Hugo taxonomy pages at `/tags/` and `/tags/<tag>/`. Templates use `.GetTerms "tags"`, a term's `.Pages`, and `site.Taxonomies.tags`.
 - `npm run build` publishes `/data/tags.json`, `/data/search.json`, and `/data/search-index.json` (MiniSearch, written by `bin/build-search-index.mjs`). `minisearch` is pinned exactly because whatever loads the index must use the same version.
 - Each post also publishes its Markdown at `/posts/<slug>/index.md` (`page.markdown.md`). A shortcode used in posts needs a `_shortcodes/<name>.markdown.md` variant that renders Markdown.
+- WebMCP: `_partials/webmcp.html` loads the polyfill only where the browser has no `document.modelContext`, then `themes/minima/assets/js/webmcp.js`, which registers read-only tools (`list_tags`, `list_posts`, `get_markdown`, `search`) with `document.modelContext.registerTool`. Don't check `navigator` or `document` for WebMCP support; the polyfill provides `document.modelContext`. Mark new tools `readOnlyHint` when they change nothing, and validate their inputs.
+- The polyfill is mounted from `node_modules/@w3c/webmcp-polyfill` in `hugo.yaml` and pinned exactly; never copy it into the repository. `search` loads the MiniSearch bundle (`js/minisearch.js`) and `/data/search-index.json` the first time it runs.
 
 ## ATProto publishing
 

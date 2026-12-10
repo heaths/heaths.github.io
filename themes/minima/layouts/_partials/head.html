@@ -24,6 +24,7 @@
   {{ partialCached "stylesheet.html" . }}
   <script defer src="{{ "assets/scripts/theme-toggle.js" | relURL }}"></script>
   <script defer src="{{ "assets/scripts/search.js" | relURL }}"></script>
+  {{ partialCached "webmcp.html" . }}
   {{ with .Site.Home.OutputFormats.Get "RSS" }}
     <link
       rel="alternate"

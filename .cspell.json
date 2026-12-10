@@ -45,8 +45,10 @@
     "rustaceans",
     "rustlang",
     "seahawks",
+    "searchindex",
     "strava",
     "stylesheet",
+    "tagindex",
     "toolset",
     "typespec",
     "typestate",
@@ -54,6 +56,7 @@
     "vhdx",
     "viewports",
     "warnf",
+    "webmcp",
     "worktree",
     "worktrees",
     "zwift"
@@ -75,10 +78,6 @@
     {
       "filename": "bin/check-site.test.mjs",
       "words": ["onclosetag", "onopentag", "ontext", "zgotmpl"]
-    },
-    {
-      "filename": "hugo.yaml",
-      "words": ["searchindex", "tagindex"]
     },
     {
       "filename": "content/archive/custom-string-formatting-in-net.md",

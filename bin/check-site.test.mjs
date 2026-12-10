@@ -1,5 +1,6 @@
 // Check the built Hugo site in public/ (or $SITE_OUTPUT). Run `npm run build` first.
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { before, test } from "node:test";
@@ -31,7 +32,9 @@ function parsePage(file) {
     discovery: {},
     refresh: undefined,
     postLinks: [],
+    webmcp: undefined,
   };
+  let webmcp;
   const parser = new Parser({
     onopentag(tag, attrs) {
       if (tag === "link") {
@@ -45,6 +48,7 @@ function parsePage(file) {
         )
           page.discovery[attrs.rel] = attrs.href;
       }
+      if (tag === "script" && attrs.id === "webmcp-scripts") webmcp = "";
       if (tag === "meta" && attrs["http-equiv"]?.toLowerCase() === "refresh")
         page.refresh = attrs.content;
       if (tag === "a" && (attrs.class ?? "").split(/\s+/).includes("post-link"))
@@ -54,6 +58,15 @@ function parsePage(file) {
       if ("srcset" in attrs)
         for (const candidate of attrs.srcset.split(","))
           page.links.push(candidate.trim().split(/\s+/)[0]);
+    },
+    ontext(text) {
+      if (webmcp !== undefined) webmcp += text;
+    },
+    onclosetag(tag) {
+      if (tag === "script" && webmcp !== undefined) {
+        page.webmcp = JSON.parse(webmcp);
+        webmcp = undefined;
+      }
     },
   });
   parser.end(page.source);
@@ -303,10 +316,13 @@ test("tag pages list every tagged post", () => {
   const byUrl = new Map(tagged.map((page) => [page.url, page]));
   for (const [permalink, { tags: expected }] of posts) {
     assert.ok(expected.length, `${permalink}: no tags`);
-    const url = origin + permalink;
-    assert.ok(byUrl.get(url)?.title, `Post missing from tags.json: ${url}`);
+    const page = byUrl.get(permalink);
+    assert.ok(page?.title, `Post missing from tags.json: ${permalink}`);
+    assert.equal(page.markdown, `${permalink}index.md`, permalink);
     assert.deepEqual(
-      tags.filter((tag) => tag.pages.includes(url)).map((tag) => tag.name),
+      tags
+        .filter((tag) => tag.pages.includes(permalink))
+        .map((tag) => tag.name),
       expected,
       permalink,
     );
@@ -319,7 +335,7 @@ test("tag pages list every tagged post", () => {
     const term = pages.get(outputFile(url));
     assert.ok(term, `Missing tag page: ${url}`);
     assert.deepEqual(
-      term.postLinks.map((link) => origin + link),
+      term.postLinks,
       urls,
       `Tag page lists different posts: ${url}`,
     );
@@ -351,12 +367,43 @@ test("search index finds every post", () => {
       documents.find((page) => page.url === url)?.content,
       `Post missing from search.json: ${permalink}`,
     );
+    const results = search.search(title).slice(0, 5);
+    const result = results.find((result) => result.url === permalink);
+    assert.ok(result, `Searching for its title doesn't find ${permalink}`);
+    assert.equal(result.markdown, `${permalink}index.md`, permalink);
+  }
+});
+
+test("WebMCP scripts are published with their integrity", () => {
+  const integrity = (url) =>
+    "sha256-" +
+    crypto
+      .createHash("sha256")
+      .update(fs.readFileSync(path.join(root, outputFile(url))))
+      .digest("base64");
+  const polyfill = fs.readFileSync(
+    path.join(repo, "node_modules/@w3c/webmcp-polyfill/dist/polyfill.js"),
+  );
+  for (const name of ["index.html", outputFile([...posts.keys()][0])]) {
+    const scripts = pages.get(name).webmcp;
+    assert.ok(scripts, `${name}: missing #webmcp-scripts`);
+    const { polyfill: shim, tools } = scripts;
+    assert.match(shim.src, /\/webmcp-polyfill\.[0-9a-f]+\.js$/);
+    assert.match(tools.src, /\/webmcp\.[0-9a-f]+\.js$/);
+    for (const script of [shim, tools])
+      assert.equal(script.integrity, integrity(script.src), script.src);
     assert.ok(
-      search
-        .search(title)
-        .slice(0, 5)
-        .some((result) => result.url === url),
-      `Searching for its title doesn't find ${permalink}`,
+      fs.readFileSync(path.join(root, outputFile(shim.src))).equals(polyfill),
+      "Published polyfill differs from node_modules.",
     );
+    assert.equal(
+      tools.data.minisearchIntegrity,
+      integrity(tools.data.minisearch),
+    );
+    for (const url of [tools.data.tags, tools.data.searchIndex])
+      assert.ok(
+        fs.existsSync(path.join(root, outputFile(url))),
+        `${name}: missing ${url}`,
+      );
   }
 });

@@ -1,0 +1,57 @@
+{{- /*
+  WebMCP tools for agents in the browser. The inline loader adds the polyfill
+  (mounted from node_modules/@w3c/webmcp-polyfill in hugo.yaml) only where the
+  browser has no document.modelContext of its own, as the polyfill's README
+  suggests, then webmcp.js. Scripts inserted with async = false run in order.
+
+  Why keep the polyfill: a browser's own agent only sees tools where WebMCP is
+  native, so it doesn't need it. Elsewhere it gives agent extensions and test
+  tools the standard getTools() and executeTool(), and it keeps webmcp.js free
+  of feature detection.
+  webmcp.js loads the MiniSearch bundle only when its search tool first runs.
+  Fingerprinted, like the stylesheet, so each change gets a new URL.
+  */
+-}}
+{{- $options := dict "minify" hugo.IsProduction "target" "es2020" -}}
+{{- $polyfill := resources.Get "js/webmcp-polyfill.js" -}}
+{{- if not $polyfill -}}
+  {{- errorf "webmcp.html: js/webmcp-polyfill.js is missing; run npm ci" -}}
+{{- end -}}
+{{- $polyfill = $polyfill | resources.Copy "assets/scripts/webmcp-polyfill.js" | fingerprint -}}
+{{- $minisearch := resources.Get "js/minisearch.js" | js.Build (merge $options (dict "targetPath" "assets/scripts/minisearch.js")) | fingerprint -}}
+{{- $webmcp := resources.Get "js/webmcp.js" | js.Build (merge $options (dict "targetPath" "assets/scripts/webmcp.js")) | fingerprint -}}
+{{- $scripts := dict
+  "polyfill" (dict "src" $polyfill.RelPermalink "integrity" $polyfill.Data.Integrity)
+  "tools" (dict
+  "src" $webmcp.RelPermalink
+  "integrity" $webmcp.Data.Integrity
+  "data" (dict
+  "tags" (site.Home.OutputFormats.Get "tagindex").RelPermalink
+  "searchIndex" ("data/search-index.json" | relURL)
+  "minisearch" $minisearch.RelPermalink
+  "minisearchIntegrity" $minisearch.Data.Integrity
+  )
+  )
+  -}}
+<script type="application/json" id="webmcp-scripts">
+  {{ $scripts | jsonify | safeJS }}
+</script>
+<script>
+  (function () {
+    var config = JSON.parse(
+      document.getElementById("webmcp-scripts").textContent,
+    );
+    var scripts = [config.tools];
+    if (isSecureContext && !("modelContext" in document)) {
+      scripts.unshift(config.polyfill);
+    }
+    scripts.forEach(function (attributes) {
+      var script = document.createElement("script");
+      script.src = attributes.src;
+      script.integrity = attributes.integrity;
+      script.async = false;
+      Object.assign(script.dataset, attributes.data);
+      document.head.appendChild(script);
+    });
+  })();
+</script>
