@@ -79,12 +79,12 @@ params:
     publication_url: at://did:plc:tg3tb5wukiml4xmxml6qm637/site.standard.publication/3meddhkrg5z2p
 menus:
   main:
-    - name: Archive
-      pageRef: /archive
-      weight: 10
     - name: Tags
       pageRef: /tags
       weight: 15
+    - name: Archive
+      pageRef: /archive
+      weight: 10
     - name: About
       pageRef: /about
       weight: 20
