@@ -10,6 +10,8 @@
  */
 :root {
   color-scheme: light;
+  /* Keep content from shifting between pages with and without a scrollbar. */
+  scrollbar-gutter: stable;
   --primary-hover: light-dark(var(--blue-700), var(--blue-300));
   --surface-sunken: light-dark(var(--blue-50), #0f1e38);
   --overlay: light-dark(rgb(15 38 85 / 0.15), rgb(11 23 48 / 0.4));
