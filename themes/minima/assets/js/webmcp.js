@@ -105,18 +105,25 @@ function suggest(name, tags) {
     .map(({ name }) => name);
 }
 
-// Resolve a post URL on this site, accepting its HTML or Markdown address.
-function postUrl(value) {
+// Find a post on this site by its HTML or Markdown address. Posts and archived
+// articles publish Markdown at different paths, so use the page's markdown field.
+async function findPost(value) {
   const url = new URL(value ?? location.href, location.href);
-  url.hash = "";
-  url.search = "";
-  url.pathname = url.pathname.replace(/(\/index\.(html|md))?\/?$/, "/");
-  if (
-    url.origin !== location.origin ||
-    !/^\/posts\/[^/]+\/$/.test(url.pathname)
-  )
-    throw new TypeError(`${url} is not a post on ${location.origin}.`);
-  return url;
+  const path = url.pathname.replace(/\/index\.html$/, "/");
+  const paths = path.endsWith("/") ? [path] : [path, `${path}/`];
+  const { pages } = await fetchJson(config.tags);
+  const page =
+    url.origin === location.origin &&
+    pages.find(
+      (page) =>
+        page.markdown &&
+        paths.some((path) => path === page.url || path === page.markdown),
+    );
+  if (!page)
+    throw new TypeError(
+      `${url.origin}${url.pathname} is not a post on ${location.origin}.`,
+    );
+  return page;
 }
 
 const tools = [
@@ -212,18 +219,18 @@ const tools = [
         url: {
           type: "string",
           description:
-            "The post's URL, such as /posts/git-sync/. Omit it for the current page.",
+            "The post's URL, such as /posts/git-sync/ or /archive/codeproject/custom-string-formatting-in-net.html. Omit it for the current page.",
         },
       },
     },
     annotations,
     async execute(input) {
-      const url = postUrl(text(input, "url"));
-      const source = new URL("index.md", url);
+      const page = await findPost(text(input, "url"));
+      const source = absolute(page.markdown);
       const response = await fetch(source);
       if (!response.ok)
         throw new Error(`Fetching ${source} failed: ${response.status}`);
-      return { url: url.href, markdown: await response.text() };
+      return { url: absolute(page.url), markdown: await response.text() };
     },
   },
   {

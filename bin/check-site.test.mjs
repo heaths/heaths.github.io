@@ -357,6 +357,41 @@ test("posts publish their Markdown", () => {
   }
 });
 
+test("archived articles keep their URLs and publish their Markdown", () => {
+  const { pages: tagged } = readJson("data/tags.json");
+  const archiveDir = path.join(repo, "content/archive");
+  const names = fs
+    .readdirSync(archiveDir)
+    .filter((name) => name.endsWith(".md") && name !== "_index.md");
+  assert.ok(names.length, "No archived articles.");
+  for (const name of names) {
+    const front = fs
+      .readFileSync(path.join(archiveDir, name), "utf8")
+      .split("---", 3)[1];
+    const title = front.match(/^title: (.+)$/m)[1];
+    // CodeProject-era URLs; Markdown is published beside the HTML.
+    const permalink = `/archive/codeproject/${path.basename(name, ".md")}.html`;
+    const source = permalink.replace(/\.html$/, ".md");
+    const html = pages.get(outputFile(permalink));
+    assert.ok(html, `Missing archived article: ${permalink}`);
+    assert.equal(html.canonical, origin + permalink);
+    assert.equal(html.markdown, source, permalink);
+    assert.equal(
+      tagged.find((page) => page.url === permalink)?.markdown,
+      source,
+      `${permalink}: tags.json`,
+    );
+    const markdown = fs.readFileSync(
+      path.join(root, outputFile(source)),
+      "utf8",
+    );
+    assert.match(markdown, /^---\n[^]*?\n---\n\n# /, source);
+    assert.ok(markdown.includes(`url: ${origin}${permalink}\n`), source);
+    assert.ok(markdown.includes(`# ${title}`), source);
+    assert.doesNotMatch(markdown, /\{\{[<%]/, `${source}: shortcode`);
+  }
+});
+
 test("search index finds every post", () => {
   const { pages: documents } = readJson("data/search.json");
   const { options, index } = readJson("data/search-index.json");
