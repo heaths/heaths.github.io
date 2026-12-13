@@ -10,14 +10,6 @@
     );
   }
 
-  function searchUrl(query) {
-    var terms = "site:heaths.dev";
-    if (query) {
-      terms = query + " " + terms;
-    }
-    return "https://duckduckgo.com/?q=" + encodeURIComponent(terms);
-  }
-
   function isMacOS() {
     var platform =
       (navigator.userAgentData && navigator.userAgentData.platform) ||
@@ -42,9 +34,9 @@
     var shortcutLabel = macOS ? "\u2318K" : "Ctrl+K";
     toggle.setAttribute(
       "aria-label",
-      "Search on DuckDuckGo. Press " + shortcutLabel + " to open.",
+      "Search posts. Press " + shortcutLabel + " to open.",
     );
-    toggle.title = "Search on DuckDuckGo (" + shortcutLabel + ")";
+    toggle.title = "Search posts (" + shortcutLabel + ")";
 
     function isOpen() {
       return root.classList.contains("is-open");
@@ -114,9 +106,9 @@
       openSearch();
     });
 
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      window.location.assign(searchUrl(input.value.trim()));
+    // The form submits to /search/?q=… on its own; just trim the query first.
+    form.addEventListener("submit", function () {
+      input.value = input.value.trim();
     });
   });
 })();

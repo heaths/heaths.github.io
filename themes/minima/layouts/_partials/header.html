@@ -21,15 +21,17 @@
           <form
             class="header-search-form"
             id="header-search-form"
+            action="{{ "search/" | relURL }}"
+            method="get"
             role="search"
           >
             <button
               type="button"
               class="search-toggle"
               id="search-toggle"
-              aria-label="Search on DuckDuckGo. Press Ctrl+K to open."
+              aria-label="Search posts. Press Ctrl+K to open."
               aria-expanded="false"
-              title="Search on DuckDuckGo (Ctrl+K)"
+              title="Search posts (Ctrl+K)"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -50,8 +52,10 @@
               type="search"
               class="header-search-input"
               id="header-search-input"
-              placeholder="Search on DuckDuckGo"
-              aria-label="Search on DuckDuckGo"
+              name="q"
+              placeholder="Search posts"
+              aria-label="Search posts"
+              required
               spellcheck="false"
             />
           </form>

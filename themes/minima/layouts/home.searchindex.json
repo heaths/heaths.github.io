@@ -1,6 +1,9 @@
-{{- /* Every post with its plain text, for keyword search. */ -}}
+{{- /* Every post with its plain text and display date, for keyword search. */ -}}
 {{- $pages := slice -}}
 {{- range where site.RegularPages.ByDate.Reverse "Section" "in" (slice "posts" "archive") -}}
-  {{- $pages = $pages | append (merge (partial "page-data.html" .) (dict "content" (.Plain | htmlUnescape | strings.TrimSpace))) -}}
+  {{- $pages = $pages | append (merge (partial "page-data.html" .) (dict
+    "content" (.Plain | htmlUnescape | strings.TrimSpace)
+    "dateText" (.Date.Format site.Params.minima.date_format)
+  )) -}}
 {{- end -}}
 {{- dict "pages" $pages | jsonify -}}

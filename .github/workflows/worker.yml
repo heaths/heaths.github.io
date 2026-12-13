@@ -1,0 +1,66 @@
+name: Deploy search Worker
+
+on:
+  push:
+    branches:
+      - main
+    paths: &paths
+      - worker/**
+      - themes/minima/assets/js/site-search.js
+      - .github/workflows/worker.yml
+  pull_request:
+    branches:
+      - main
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('worker-pr-{0}', github.ref) || 'worker' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    working-directory: worker
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - &checkout
+        name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - &setup-node
+        name: Setup Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - &install
+        name: Install Wrangler
+        run: npm ci
+      - name: Bundle without deploying
+        run: npm run check
+
+  # Skipped until the repository variable CLOUDFLARE_ACCOUNT_ID is set. Environment
+  # cloudflare needs the secret CLOUDFLARE_API_TOKEN, with permission to edit Workers
+  # scripts on the account and Workers routes on the heaths.dev zone.
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: cloudflare
+      url: https://heaths.dev/search/?q=search
+    steps:
+      - *checkout
+      - *setup-node
+      - *install
+      - name: Deploy
+        run: npm run deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

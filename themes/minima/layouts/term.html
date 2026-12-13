@@ -4,15 +4,14 @@
     {{ .Content }}
     <ul class="post-list">
       {{ range .Pages.ByDate.Reverse }}
-        <li>
-          <span class="post-meta">
-            {{ .Date.Format site.Params.minima.date_format }}
-          </span>
-          <h3>
-            <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
-          </h3>
-          {{ if site.Params.show_excerpts }}{{ .Summary }}{{ end }}
-        </li>
+        {{ partial "post-list-item.html" (dict
+          "heading" "h3"
+          "title" .Title
+          "url" .RelPermalink
+          "date" (.Date.Format site.Params.minima.date_format)
+          "summary" (cond site.Params.show_excerpts .Summary "")
+          )
+        }}
       {{ end }}
     </ul>
   </div>

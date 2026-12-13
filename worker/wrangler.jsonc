@@ -1,0 +1,17 @@
+// Search for heaths.dev. The routes run this Worker in front of GitHub Pages, so its
+// same-zone fetches go to Pages. See src/index.js.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "heaths-dev-search",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "heaths.dev/search/*", "zone_name": "heaths.dev" },
+    { "pattern": "heaths.dev/api/*", "zone_name": "heaths.dev" },
+  ],
+  // Request logs would keep search queries, which content/privacy-policy.md says aren't saved.
+  "observability": { "enabled": false },
+}

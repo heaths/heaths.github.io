@@ -53,6 +53,7 @@ outputFormats:
     path: data
     isPlainText: true
     notAlternative: true
+  # Plain text of every post: only the input for bin/build-search-index.mjs.
   searchindex:
     mediaType: application/json
     baseName: search

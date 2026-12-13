@@ -1,0 +1,56 @@
+{{ define "main" }}
+  {{/* /search/?q=… results. The search Worker (worker/) fills #search-results and
+    #search-status on the server and removes data-pending; where it doesn't run,
+    such as locally, search-page.js does the same in the browser. Both render
+    items from <template id="search-result">, so result markup comes only from
+    post-list-item.html, and status text only from the data-* attributes here.
+  */}}
+  {{- $options := dict "minify" hugo.IsProduction "target" "es2020" -}}
+  {{- $script := resources.Get "js/search-page.js" | js.Build (merge $options (dict "targetPath" "assets/scripts/search-page.js")) | fingerprint -}}
+  <div class="home">
+    <h1 class="page-heading">{{ .Title }}</h1>
+    <form
+      class="search-form"
+      action="{{ .RelPermalink }}"
+      method="get"
+      role="search"
+    >
+      <input
+        type="search"
+        class="search-input"
+        id="search-query"
+        name="q"
+        placeholder="Search posts"
+        aria-label="Search posts"
+        spellcheck="false"
+        required
+      />
+      <button type="submit" class="search-submit">Search</button>
+    </form>
+    <p
+      class="search-status"
+      id="search-status"
+      role="status"
+      data-none="No posts match “__query__”."
+      data-one="1 post matches “__query__”."
+      data-many="__count__ posts match “__query__”."
+    ></p>
+    <ul class="post-list" id="search-results" data-pending></ul>
+    <template id="search-result">
+      {{- partial "post-list-item.html" (dict
+        "heading" "h3"
+        "title" "__title__"
+        "url" "__url__"
+        "date" "__date__"
+        "summary" ("<p>__summary__</p>" | safeHTML)
+        )
+      -}}
+    </template>
+  </div>
+  <script
+    defer
+    src="{{ $script.RelPermalink }}"
+    integrity="{{ $script.Data.Integrity }}"
+    data-search-index="{{ "data/search-index.json" | relURL }}"
+  ></script>
+{{ end }}

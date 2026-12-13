@@ -52,10 +52,18 @@ tags: [git, tip]
 ## Tags, agent data, and WebMCP
 
 - Tag pages are Hugo taxonomy pages at `/tags/` and `/tags/<tag>/`. Templates use `.GetTerms "tags"`, a term's `.Pages`, and `site.Taxonomies.tags`.
-- `npm run build` publishes `/data/tags.json`, `/data/search.json`, and `/data/search-index.json` (MiniSearch, written by `bin/build-search-index.mjs`). `minisearch` is pinned exactly because whatever loads the index must use the same version.
+- `npm run build` publishes `/data/tags.json` and `/data/search-index.json` (MiniSearch, written by `bin/build-search-index.mjs` from Hugo's `/data/search.json`, which is also published but only used as the index's input; don't read it elsewhere). `minisearch` is pinned exactly, in `package.json` and `worker/package.json` alike, because whatever loads the index must use the same version. The data files store root-relative paths; resolve them against the page's origin.
 - Each post also publishes its Markdown at `/posts/<slug>/index.md` (`page.markdown.md`). Archived articles in `content/archive/` publish at `/archive/codeproject/<name>.html` and `<name>.md` through `permalinks` and `uglyURLs` in `hugo.yaml`; don't give them a `url`, which makes both formats write the same file. Use a page's `markdown` field, not a path guess. A shortcode used in posts needs a `_shortcodes/<name>.markdown.md` variant that renders Markdown.
 - WebMCP: `_partials/webmcp.html` loads the polyfill only where the browser has no `document.modelContext`, then `themes/minima/assets/js/webmcp.js`, which registers read-only tools (`list_tags`, `list_posts`, `get_markdown`, `search`) with `document.modelContext.registerTool`. Don't check `navigator` or `document` for WebMCP support; the polyfill provides `document.modelContext`. Mark new tools `readOnlyHint` when they change nothing, and validate their inputs.
-- The polyfill is mounted from `node_modules/@w3c/webmcp-polyfill` in `hugo.yaml` and pinned exactly; never copy it into the repository. `search` loads the MiniSearch bundle (`js/minisearch.js`) and `/data/search-index.json` the first time it runs.
+- The polyfill is mounted from `node_modules/@w3c/webmcp-polyfill` in `hugo.yaml` and pinned exactly; never copy it into the repository. `search` calls the Worker's `/api/search`, or where that isn't deployed, loads the MiniSearch bundle (`js/minisearch.js`) and `/data/search-index.json` the first time it runs.
+
+## Search
+
+- `/search/?q=…` is `content/search.md` with `layouts/search.html`. The Cloudflare Worker in `worker/` (routes `heaths.dev/search/*` and `heaths.dev/api/*`, in front of GitHub Pages) fills `#search-results` and `#search-status` with HTMLRewriter and removes `data-pending`; elsewhere, such as locally, `js/search-page.js` does it in the browser.
+- Result markup comes only from `_partials/post-list-item.html`, through `<template id="search-result">` and its `__title__`, `__url__`, `__date__`, and `__summary__` placeholders; status text only from `#search-status`'s `data-none`, `data-one`, and `data-many`. Don't write result HTML in JavaScript.
+- `themes/minima/assets/js/site-search.js` holds the ranking and rendering that the Worker, the search page, and WebMCP share; keep it free of DOM and Workers APIs.
+- The Worker caches each URL, query string included, for `max-age=600` with a body ETag. Keep observability off: request logs would keep queries, which `content/privacy-policy.md` says aren't saved.
+- `.github/workflows/worker.yml` bundles the Worker on pull requests and deploys it from `main` once the repository variable `CLOUDFLARE_ACCOUNT_ID` and the `cloudflare` environment's secret `CLOUDFLARE_API_TOKEN` exist. Locally, `npm run dev` runs both `dev:site` (builds, then `hugo server` on port 4000, which also serves the built `search-index.json`; restart it to refresh the index) and `dev:worker` (port 8787; run `npm ci --prefix worker` first). Ctrl+C stops both.
 
 ## ATProto publishing
 

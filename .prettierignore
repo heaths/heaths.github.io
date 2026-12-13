@@ -13,3 +13,5 @@ themes/minima/assets/css/tokens.css
 # Go templates for JSON and Markdown output; Prettier would parse them as JSON or Markdown
 themes/minima/layouts/**/*.json
 themes/minima/layouts/**/*.md
+worker/dist
+.wrangler

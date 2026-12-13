@@ -872,6 +872,51 @@ img.align-right {
   }
 }
 
+/* Search page */
+
+.search-form {
+  display: flex;
+  gap: var(--space-2);
+  margin-block-end: var(--space-2);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding-inline: var(--space-2);
+  font: inherit;
+  color: var(--ink);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  &::placeholder {
+    color: var(--ink-muted);
+  }
+}
+
+.search-submit {
+  height: 36px;
+  padding-inline: var(--space-4);
+  font: inherit;
+  color: var(--on-primary);
+  background-color: var(--primary);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--primary-hover);
+  }
+}
+
+.search-status {
+  font: var(--text-small);
+  color: var(--ink-muted);
+  margin-block-end: var(--space-4);
+}
+
 /* Pagination */
 
 .pagination {
