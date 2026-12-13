@@ -12,6 +12,9 @@
     { "pattern": "heaths.dev/search/*", "zone_name": "heaths.dev" },
     { "pattern": "heaths.dev/api/*", "zone_name": "heaths.dev" },
   ],
+  // Serve repeat requests from the Worker's own cache, by Cache-Control. The cache is
+  // per Worker version, so .github/workflows/worker.yml redeploys after the site does.
+  "cache": { "enabled": true },
   // Request logs would keep search queries, which content/privacy-policy.md says aren't saved.
   "observability": { "enabled": false },
 }
