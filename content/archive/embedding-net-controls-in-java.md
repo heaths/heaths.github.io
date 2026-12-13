@@ -9,7 +9,6 @@ tags:
   - csharp
   - java
   - codeproject
-url: /archive/codeproject/embedding-net-controls-in-java.html
 ---
 
 ## Introduction

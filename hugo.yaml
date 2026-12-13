@@ -13,6 +13,11 @@ pagination:
 permalinks:
   page:
     posts: /posts/:contentbasename/
+    # Archived articles keep their CodeProject-era .html URLs.
+    archive: /archive/codeproject/:contentbasename
+uglyURLs:
+  # Ugly URLs put each output format beside the HTML, such as <name>.md.
+  archive: true
 taxonomies:
   tag: tags
 outputs:
@@ -138,3 +143,10 @@ cascade:
     target:
       kind: page
       path: /posts/**
+  # Archived articles publish theirs at /archive/codeproject/<name>.md.
+  - outputs:
+      - HTML
+      - markdown
+    target:
+      kind: page
+      path: /archive/**

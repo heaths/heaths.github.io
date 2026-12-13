@@ -8,7 +8,6 @@ summary: >-
 tags:
   - csharp
   - codeproject
-url: /archive/codeproject/custom-string-formatting-in-net.html
 ---
 
 ## Introduction
