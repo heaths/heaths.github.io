@@ -11,8 +11,9 @@ import {
   search,
 } from "../../themes/minima/assets/js/site-search.js";
 
-// Browsers and Cloudflare cache each URL, query string included, so a different q is a
-// different cache entry and always a miss. Matches GitHub Pages' max-age for its pages.
+// Browsers and Workers Caching cache each URL, query string included, so a different q is
+// a different cache entry and always a miss. Matches GitHub Pages' max-age for its pages.
+// Workers Caching keys on the Worker version too, so each deploy starts with an empty cache.
 const CACHE_CONTROL = "public, max-age=600";
 
 // The index changes only when the site deploys; refetch it at most this often.
@@ -55,7 +56,7 @@ async function api(url, origin) {
   return json({ query: q, results: search(await engine(origin), q, count) });
 }
 
-async function page(request, url, origin) {
+async function page(url, origin) {
   const q = query(url);
   // A fresh request, so the browser's conditional headers, meant for this page's ETag,
   // don't reach Pages.
@@ -127,7 +128,7 @@ const notModified = (request, response) =>
     : response;
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     // Locally, ORIGIN points at a Hugo build; on heaths.dev, same-zone fetches go to Pages.
     const origin = env.ORIGIN ?? url.origin;
@@ -142,18 +143,10 @@ export default {
       });
     if (!isApi && !query(url)) return passThrough();
 
-    // The cache key is the whole URL, so each query (and limit) is cached on its own.
-    const cache = caches.default;
-    const key = new Request(url.toString(), { method: "GET" });
-    let response = await cache.match(key);
-    if (!response) {
-      response = isApi
-        ? await api(url, origin)
-        : await page(request, url, origin);
-      if (response.status !== 200) return response;
-      response = await withCaching(response);
-      ctx.waitUntil(cache.put(key, response.clone()));
-    }
-    return notModified(request, response);
+    // Workers Caching (wrangler.jsonc) serves repeat requests before this runs, keyed by
+    // path and query string, so each query (and limit) is cached on its own.
+    const response = isApi ? await api(url, origin) : await page(url, origin);
+    if (response.status !== 200) return response;
+    return notModified(request, await withCaching(response));
   },
 };

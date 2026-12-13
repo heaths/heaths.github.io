@@ -12,6 +12,15 @@ on:
     branches:
       - main
     paths: *paths
+  # Redeploy after the site deploys: Workers Caching keys on the Worker version, so a new
+  # version starts with an empty cache and search results include new posts at once.
+  workflow_run:
+    workflows:
+      - Deploy Hugo site to Pages
+    types:
+      - completed
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -27,6 +36,7 @@ defaults:
 
 jobs:
   check:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - &checkout
