@@ -16,11 +16,21 @@ export const options = {
   idField: "url",
   // Arrays such as tags are indexed by the default tokenizer as comma-separated text.
   fields: ["title", "tags", "summary", "content"],
-  storeFields: ["title", "url", "markdown", "date", "summary", "tags"],
+  storeFields: [
+    "title",
+    "url",
+    "markdown",
+    "date",
+    "dateText",
+    "summary",
+    "tags",
+  ],
   searchOptions: {
     boost: { title: 3, tags: 2, summary: 1.5 },
     prefix: true,
     fuzzy: 0.2,
+    // Every word must match, so more words narrow the results.
+    combineWith: "AND",
   },
 };
 

@@ -2,6 +2,7 @@
   "private": true,
   "devDependencies": {
     "@w3c/webmcp-polyfill": "0.2.2",
+    "concurrently": "^10.1.0",
     "cspell": "^10.7.0",
     "htmlparser2": "^12.0.0",
     "markdownlint-cli2": "^0.24.2",
@@ -15,7 +16,9 @@
     "build": "npm run build:web && npm run build:index",
     "build:web": "hugo --minify --printPathWarnings --panicOnWarning --cleanDestinationDir",
     "build:index": "node bin/build-search-index.mjs",
-    "dev": "hugo server --port 4000",
+    "dev": "concurrently --kill-others --names site,worker \"npm run dev:site\" \"npm run dev:worker\"",
+    "dev:site": "npm run build && hugo server --port 4000",
+    "dev:worker": "npm --prefix worker run dev",
     "test": "npm run build && node --test bin/*.test.mjs",
     "cspell": "cspell lint",
     "lint": "markdownlint-cli2",

@@ -3,6 +3,8 @@
 // and passes the data URLs in data-* attributes on this script's tag. The polyfill lets
 // agent extensions and test tools call these tools in browsers without native WebMCP,
 // so this script never checks document or navigator for support.
+import { search } from "./site-search.js";
+
 const config = document.currentScript.dataset;
 const annotations = { readOnlyHint: true };
 
@@ -45,6 +47,25 @@ function searchEngine() {
     engine = undefined;
   });
   return engine;
+}
+
+// Results from the search Worker's /api/search, or undefined where it isn't deployed,
+// such as on a local build; then the tool searches in the browser instead.
+let searchApi = true;
+async function searchOnServer(query, count) {
+  if (!searchApi) return undefined;
+  try {
+    const response = await fetch(
+      `${config.searchApi}?${new URLSearchParams({ q: query, limit: count })}`,
+    );
+    if (response.headers.get("content-type")?.startsWith("application/json"))
+      if (response.ok) return (await response.json()).results;
+    // Anything else, such as GitHub Pages' 404 page, means there's no Worker.
+    searchApi = false;
+  } catch {
+    // Offline or blocked: search in the browser this time.
+  }
+  return undefined;
 }
 
 // The data files store root-relative paths, so results match whichever host serves the page.
@@ -259,7 +280,9 @@ const tools = [
     async execute(input) {
       const query = text(input, "query", true);
       const count = limit(input);
-      const results = (await searchEngine()).search(query).slice(0, count);
+      const results =
+        (await searchOnServer(query, count)) ??
+        search(await searchEngine(), query, count);
       return {
         query,
         results: results.map(
@@ -270,7 +293,7 @@ const tools = [
             date,
             summary,
             tags,
-            score: Math.round(score * 100) / 100,
+            score,
           }),
         ),
       };

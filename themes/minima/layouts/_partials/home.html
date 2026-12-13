@@ -8,15 +8,15 @@
     </div>
     <ul class="post-list">
       {{ range $paginator.Pages }}
-        <li class="post">
-          <span class="post-meta">
-            {{ .Date.Format .Site.Params.minima.date_format }}
-          </span>
-          <h2>
-            <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
-          </h2>
-          {{ if .Site.Params.show_excerpts }}{{ .Summary }}{{ end }}
-        </li>
+        {{ partial "post-list-item.html" (dict
+          "class" "post"
+          "heading" "h2"
+          "title" .Title
+          "url" .RelPermalink
+          "date" (.Date.Format site.Params.minima.date_format)
+          "summary" (cond site.Params.show_excerpts .Summary "")
+          )
+        }}
       {{ end }}
     </ul>
     {{ partial "pagination.html" $paginator }}

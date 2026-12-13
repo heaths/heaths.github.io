@@ -1,0 +1,16 @@
+{{- /*
+  One post in a .post-list. The home, tag, and search pages all render items
+  here, and the search page's <template id="search-result"> renders it with
+  __placeholders__ that the search Worker and search-page.js fill in.
+
+  Takes a dict: title, url, date (display text), summary (HTML), heading (h2
+  or h3), and optionally class; the minifier drops an empty class.
+  */
+-}}
+<li class="{{ .class }}">
+  <span class="post-meta">{{ .date }}</span>
+  {{ printf "<%s>" .heading | safeHTML -}}
+  <a class="post-link" href="{{ .url }}">{{ .title }}</a>
+  {{- printf "</%s>" .heading | safeHTML }}
+  {{ .summary }}
+</li>

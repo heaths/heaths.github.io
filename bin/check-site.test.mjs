@@ -6,6 +6,11 @@ import path from "node:path";
 import { before, test } from "node:test";
 import { Parser } from "htmlparser2";
 import MiniSearch from "minisearch";
+import {
+  itemTemplate,
+  render,
+  search,
+} from "../themes/minima/assets/js/site-search.js";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const root = path.resolve(repo, process.env.SITE_OUTPUT ?? "public");
@@ -35,6 +40,9 @@ function parsePage(file) {
     webmcp: undefined,
   };
   let webmcp;
+  // Markup in a <template>, such as the search page's result item, has placeholders
+  // instead of real links.
+  let templates = 0;
   const parser = new Parser({
     onopentag(tag, attrs) {
       if (tag === "link") {
@@ -48,6 +56,8 @@ function parsePage(file) {
         )
           page.discovery[attrs.rel] = attrs.href;
       }
+      if (tag === "template") templates++;
+      if (templates) return;
       if (tag === "script" && attrs.id === "webmcp-scripts") webmcp = "";
       if (tag === "meta" && attrs["http-equiv"]?.toLowerCase() === "refresh")
         page.refresh = attrs.content;
@@ -63,6 +73,7 @@ function parsePage(file) {
       if (webmcp !== undefined) webmcp += text;
     },
     onclosetag(tag) {
+      if (tag === "template") templates--;
       if (tag === "script" && webmcp !== undefined) {
         page.webmcp = JSON.parse(webmcp);
         webmcp = undefined;
@@ -393,20 +404,25 @@ test("archived articles keep their URLs and publish their Markdown", () => {
 });
 
 test("search index finds every post", () => {
-  const { pages: documents } = readJson("data/search.json");
   const { options, index } = readJson("data/search-index.json");
   const search = MiniSearch.loadJS(index, options);
   for (const [permalink, { title }] of posts) {
-    const url = origin + permalink;
-    assert.ok(
-      documents.find((page) => page.url === url)?.content,
-      `Post missing from search.json: ${permalink}`,
-    );
     const results = search.search(title).slice(0, 5);
     const result = results.find((result) => result.url === permalink);
     assert.ok(result, `Searching for its title doesn't find ${permalink}`);
     assert.equal(result.markdown, `${permalink}index.md`, permalink);
   }
+
+  // Post text is indexed, not just titles and summaries.
+  const inText = search.search("FETCH_HEAD", { fields: ["content"] });
+  assert.ok(inText.some(({ id }) => id === "/posts/git-sync/"));
+
+  // Every word must match: "git sync" finds only posts that both words find.
+  const urls = (query) => new Set(search.search(query).map(({ id }) => id));
+  const both = urls("git sync");
+  assert.ok(both.size > 0, "Nothing matches both git and sync.");
+  assert.ok(both.isSubsetOf(urls("git")) && both.isSubsetOf(urls("sync")));
+  assert.ok(both.size < urls("git").size, "More words don't narrow results.");
 });
 
 test("WebMCP scripts are published with their integrity", () => {
@@ -441,4 +457,72 @@ test("WebMCP scripts are published with their integrity", () => {
         `${name}: missing ${url}`,
       );
   }
+});
+
+test("search page renders results from its template", () => {
+  const html = fs.readFileSync(path.join(root, "search/index.html"), "utf8");
+  const attrs = {};
+  new Parser({
+    onopentag(tag, attributes) {
+      if (attributes.id) attrs[attributes.id] = { tag, ...attributes };
+    },
+  }).end(html);
+  assert.equal(attrs["search-query"]?.name, "q");
+  assert.ok("data-pending" in (attrs["search-results"] ?? {}));
+  const status = attrs["search-status"];
+  for (const key of ["data-none", "data-one", "data-many"])
+    assert.match(status?.[key] ?? "", /__query__/, key);
+  assert.match(status["data-many"], /__count__/);
+  assert.match(html, /<meta name=robots content="?noindex/);
+
+  // The search Worker and search-page.js render items from this template.
+  const item = itemTemplate(html);
+  assert.ok(item, "Missing <template id=search-result>.");
+  for (const name of ["title", "url", "date", "summary"])
+    assert.ok(item.includes(`__${name}__`), `Template lacks __${name}__.`);
+
+  const { options, index } = readJson("data/search-index.json");
+  const engine = MiniSearch.loadJS(index, options);
+  const [permalink, { title }] = [...posts][0];
+  const results = search(engine, title, 50);
+  const messages = {
+    none: status["data-none"],
+    one: status["data-one"],
+    many: status["data-many"],
+  };
+  const { items, status: text } = render({ item, messages }, title, results);
+  assert.ok(
+    items.includes(`href=${permalink}`) ||
+      items.includes(`href="${permalink}"`),
+  );
+  assert.ok(!/__[a-z]+__/i.test(items), "Unfilled placeholder in results.");
+  assert.ok(results[0].dateText, "Search index lacks dateText.");
+  assert.ok(items.includes(results[0].dateText));
+  assert.match(text, new RegExp(`^${results.length} posts? match`));
+
+  const none = render({ item, messages }, "<b>&", []);
+  assert.equal(none.items, "");
+  assert.ok(none.status.includes("&lt;b&gt;&amp;"), "Query isn't escaped.");
+});
+
+test("header search submits to the search page", () => {
+  const form = [];
+  new Parser({
+    onopentag(_, attributes) {
+      if (attributes.id === "header-search-form") form.push(attributes);
+      if (attributes.id === "header-search-input") form.push(attributes);
+    },
+  }).end(pages.get("index.html").source);
+  assert.equal(form[0]?.action, "/search/");
+  assert.equal(form[0]?.method, "get");
+  assert.equal(form[1]?.name, "q");
+});
+
+test("search Worker uses the site's MiniSearch version", () => {
+  const read = (file) =>
+    JSON.parse(fs.readFileSync(path.join(repo, file), "utf8"));
+  assert.equal(
+    read("worker/package.json").dependencies.minisearch,
+    read("package.json").devDependencies.minisearch,
+  );
 });
