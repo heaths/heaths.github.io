@@ -16,7 +16,7 @@
     "build": "npm run build:web && npm run build:index",
     "build:web": "hugo --minify --printPathWarnings --panicOnWarning --cleanDestinationDir",
     "build:index": "node bin/build-search-index.mjs",
-    "dev": "concurrently --kill-others --names site,worker \"npm run dev:site\" \"npm run dev:worker\"",
+    "dev": "concurrently --kill-others --names site,worker --prefix-colors=#2670e3,#f57c1f \"npm run dev:site\" \"npm run dev:worker\"",
     "dev:site": "npm run build && hugo server --port 4000",
     "dev:worker": "npm --prefix worker run dev",
     "test": "npm run build && node --test bin/*.test.mjs",
