@@ -213,6 +213,86 @@ pre {
   }
 }
 
+/*
+ * Copy buttons that copy-code.js adds to code blocks in posts. The button is
+ * one line tall plus the block's vertical padding, less a gap on each side, so
+ * on a one-line block the gaps above, below, and to the right are equal.
+ * Blocks in posts reserve room for it so code never runs underneath.
+ */
+.post-content {
+  --copy-code-gap: var(--space-1);
+  --copy-code-size: calc(1lh + 2 * var(--space-2) - 2 * var(--copy-code-gap));
+
+  pre {
+    padding-inline-end: calc(var(--copy-code-size) + 2 * var(--copy-code-gap));
+  }
+}
+
+.code-block {
+  position: relative;
+  /* Match the font of the pre so 1lh in .copy-code is one line of code. */
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+
+  > pre {
+    font-size: inherit;
+  }
+}
+
+.copy-code {
+  position: absolute;
+  /* Inside the pre's 1px border. */
+  inset-block-start: calc(1px + var(--copy-code-gap));
+  inset-inline-end: calc(1px + var(--copy-code-gap));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--copy-code-size);
+  height: var(--copy-code-size);
+  padding: 0;
+  font: inherit;
+  color: var(--ink-muted);
+  background-color: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: opacity 0.15s;
+
+  /*
+   * With a mouse, show the button only while over the code block, while it
+   * has keyboard focus, or while it shows it copied. Touch screens can't
+   * hover, so it stays visible there.
+   */
+  @media (hover: hover) and (pointer: fine) {
+    .code-block:not(:hover) > &:not(:focus-visible, .copied) {
+      opacity: 0;
+    }
+  }
+
+  &:hover {
+    color: var(--primary);
+    background-color: var(--surface);
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .icon-copied,
+  &.copied .icon-copy {
+    display: none;
+  }
+
+  &.copied {
+    color: var(--primary);
+
+    .icon-copied {
+      display: block;
+    }
+  }
+}
+
 table {
   width: 100%;
   border-collapse: collapse;

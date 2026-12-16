@@ -25,6 +25,12 @@
   {{ partialCached "stylesheet.html" . }}
   <script defer src="{{ "assets/scripts/theme-toggle.js" | relURL }}"></script>
   <script defer src="{{ "assets/scripts/search.js" | relURL }}"></script>
+  {{- $copyCode := resources.Get "js/copy-code.js" | js.Build (dict "minify" hugo.IsProduction "target" "es2020" "targetPath" "assets/scripts/copy-code.js") | fingerprint }}
+  <script
+    defer
+    src="{{ $copyCode.RelPermalink }}"
+    integrity="{{ $copyCode.Data.Integrity }}"
+  ></script>
   {{ partialCached "webmcp.html" . }}
   {{ with .Site.Home.OutputFormats.Get "RSS" }}
     <link
