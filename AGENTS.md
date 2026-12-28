@@ -14,6 +14,8 @@ Keep this file concise and written for agents: rules and facts only, no prose.
 
 Don't edit vendored files unless the repository owner explicitly asks, even to fix CI or review comments: `assets/scripts/sequoia-*.js` (Sequoia) and `themes/minima/assets/css/tokens.css` (generated from the design system's `tokens.json`: `npm run tokens -- <tokens.json>`).
 
+Every build must publish `/assets/tokens.css` (tokens plus the dark fallback, from `_partials/stylesheet.html`): other sites, such as forgeinbox.heaths.dev, link to it. Never remove, fingerprint, or move it, even though no page here uses it; `npm test` checks it. Don't remove or rename tokens without checking those sites.
+
 ## Posts
 
 To write a post, use the `new-post` skill. Posts publish at `/posts/<slug>/`. Reference bundle images by filename and give them a shadow: `{{< image src="cover.jpg" alt="Alt" class="shadow-md" >}}`; add `webp="cover.webp"` when a WebP version exists. Use `image-grid` for galleries. Link to other posts as `../other-slug/index.md`. The build fails on posts that break the rules below.

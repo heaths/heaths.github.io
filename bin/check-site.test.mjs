@@ -213,6 +213,18 @@ test("CNAME, .well-known, and shared assets are unchanged", () => {
   );
 });
 
+test("design tokens are published at a fixed URL for other sites", () => {
+  const css = fs.readFileSync(path.join(root, "assets/tokens.css"), "utf8");
+  for (const name of ["surface", "ink", "ink-muted", "primary", "on-primary"])
+    assert.ok(css.includes(`--${name}:`), `--${name} is missing.`);
+  assert.match(css, /\[data-theme="?dark"?\]/, "Dark theme is missing.");
+  assert.match(
+    css,
+    /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root:not\(\[data-theme\]\)/,
+    "Dark theme for pages without data-theme is missing.",
+  );
+});
+
 test("internal links resolve", () => {
   const failures = [];
   for (const [name, page] of pages) {
