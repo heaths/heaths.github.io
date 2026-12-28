@@ -28,6 +28,17 @@
   */
 -}}
 {{- $css := slice $main $fallback | resources.Concat "assets/main.css" | fingerprint -}}
+{{- /*
+  Also publish the tokens alone, with the dark fallback, at the fixed URL
+  /assets/tokens.css for other sites such as forgeinbox.heaths.dev. This site
+  doesn't link to it.
+  */
+-}}
+{{- $shared := $tokens -}}
+{{- if hugo.IsProduction -}}
+  {{- $shared = $shared | minify -}}
+{{- end -}}
+{{- (slice $shared $fallback | resources.Concat "assets/tokens.css").Publish -}}
 <link
   rel="stylesheet"
   href="{{ $css.RelPermalink }}"
